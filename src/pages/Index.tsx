@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useHymns } from "@/hooks/useHymns";
 import { searchHymns } from "@/services/search/hymnSearch";
-import coverAsset from "@/assets/luo-hymnal-cover.jpg.asset.json";
 
 const ENTRY_SESSION_KEY = "luo-hymnal-entry-seen";
 
@@ -68,11 +67,26 @@ const Index = () => {
 
           {openingPage === 0 && (
             <section className="flex w-full max-w-[26rem] items-center justify-center">
-              <img
-                src={coverAsset.url}
-                alt="Dholuo Hymns — Kitap Wend Nyasaye, Molos Manyien"
-                className="max-h-[min(68svh,38rem)] w-auto max-w-full object-contain shadow-soft"
-              />
+              <div
+                role="img"
+                aria-label="Dholuo Hymns — Kitap Wend Nyasaye, Molos Manyien"
+                className="relative flex aspect-[2/3] w-full max-w-[26rem] flex-col overflow-hidden bg-[#4bb77d] px-7 py-8 text-[#00532f] shadow-[0_18px_50px_rgba(20,55,35,0.28)] sm:px-10 sm:py-10"
+              >
+                <p className="text-right font-sans text-[clamp(0.65rem,2vw,0.9rem)] font-bold leading-tight tracking-wide">DHOLUO<br />HYMNS</p>
+                <div className="mt-8 flex flex-1 items-center">
+                  <svg viewBox="0 0 150 300" className="h-[48%] w-[35%] shrink-0" fill="none" aria-hidden="true">
+                    <path d="M12 292V110C12 47 38 10 75 10s63 37 63 100v182" stroke="currentColor" strokeWidth="15" />
+                    <path d="M34 292V115C34 61 49 28 75 10" stroke="currentColor" strokeWidth="10" />
+                    <path d="M56 292V120C56 70 64 35 82 15" stroke="currentColor" strokeWidth="8" />
+                  </svg>
+                  <div className="min-w-0 flex-1 text-right font-serif font-bold leading-[1.08] tracking-wide">
+                    <p className="text-[clamp(2rem,7vw,3.3rem)]">KITAP</p>
+                    <p className="mt-2 text-[clamp(2rem,7vw,3.3rem)]">WEND</p>
+                    <p className="mt-2 text-[clamp(1.7rem,6vw,2.9rem)]">NYASAYE</p>
+                  </div>
+                </div>
+                <p className="mt-5 text-center font-serif text-[clamp(1.25rem,4.5vw,2.1rem)] font-bold tracking-wide">MOLOS MANYIEN</p>
+              </div>
             </section>
           )}
 
