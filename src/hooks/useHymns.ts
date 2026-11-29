@@ -13,11 +13,22 @@ export function useHymns() {
     fetch("/hymns.json")
       .then((r) => {
         if (!r.ok) throw new Error("Failed to load hymns");
-        return r.json();
+        return r.json() as Promise<unknown>;
       })
-      .then((data: Hymn[]) => {
-        cache = data;
-        setHymns(data);
+      .then((data) => {
+        if (!Array.isArray(data) || data.some((item) =>
+          !item || !Number.isInteger(item.number) || item.number < 1 ||
+          typeof item.title !== "string" || !item.title.trim() ||
+          typeof item.lyrics !== "string" || !item.lyrics.trim()
+        )) {
+          throw new Error("The hymn library has invalid data. Please refresh or contact support.");
+        }
+        const numbers = data.map((item) => item.number);
+        if (new Set(numbers).size !== numbers.length) {
+          throw new Error("The hymn library contains duplicate hymn numbers.");
+        }
+        cache = data as Hymn[];
+        setHymns(cache);
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
