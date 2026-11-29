@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useHymns } from "@/hooks/useHymns";
 import { searchHymns } from "@/services/search/hymnSearch";
+import coverAsset from "@/assets/luo-hymnal-cover.jpg.asset.json";
 
 const ENTRY_SESSION_KEY = "luo-hymnal-entry-seen";
 
@@ -66,16 +67,12 @@ const Index = () => {
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-stone-600">AIC Digital Hymnal</p>
 
           {openingPage === 0 && (
-            <section className={paper + " items-center justify-between bg-[#164b36] text-center text-[#f8f0d8] border-[#bda978]"}>
-              <div className="absolute inset-3 border border-[#c9b783]/60" aria-hidden />
-              <p className="relative mt-4 text-[10px] uppercase tracking-[0.35em] text-[#d8c99f]">African Inland Church</p>
-              <div className="relative flex flex-1 flex-col items-center justify-center">
-                <BookOpen className="mb-8 h-16 w-16 stroke-[1.1] text-[#e8d9ad]" aria-hidden />
-                <h1 className="font-serif text-3xl font-bold leading-tight tracking-wide sm:text-4xl">DHOLUO HYMNS</h1>
-                <p className="mt-5 font-serif text-xl tracking-wide text-[#e8d9ad]">KITAP WEND NYASAYE</p>
-                <p className="mt-2 font-serif text-sm tracking-[0.22em] text-[#e8d9ad]">MOLOS MANYIEN</p>
-              </div>
-              <p className="relative mb-4 text-[10px] uppercase tracking-[0.28em] text-[#d8c99f]">Sing · Worship · Grow</p>
+            <section className="flex w-full max-w-[26rem] items-center justify-center">
+              <img
+                src={coverAsset.url}
+                alt="Dholuo Hymns — Kitap Wend Nyasaye, Molos Manyien"
+                className="max-h-[min(68svh,38rem)] w-auto max-w-full object-contain shadow-soft"
+              />
             </section>
           )}
 
