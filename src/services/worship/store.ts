@@ -44,7 +44,7 @@ function read(): WorshipService[] {
           typeof s.id === "string" &&
           typeof s.title === "string" &&
           typeof s.date === "string" &&
-          /^\\d{4}-\\d{2}-\\d{2}$/.test(s.date) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(s.date) &&
           Number.isFinite(s.createdAt) &&
           Array.isArray(s.hymns),
       )
@@ -101,6 +101,7 @@ export function deleteService(id: string) {
 }
 
 export function addHymnToService(id: string, number: number) {
+  if (!Number.isInteger(number) || number < 1 || number > 267) return;
   write(
     read().map((s) =>
       s.id === id && !s.hymns.includes(number)
