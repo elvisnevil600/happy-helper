@@ -94,8 +94,14 @@ export const FONT_MAX = 30;
 export const FONT_DEFAULT = 19;
 
 export function getFontSize(): number {
-  const stored = Number(localStorage.getItem(KEYS.fontSize));
-  return stored >= FONT_MIN && stored <= FONT_MAX ? stored : FONT_DEFAULT;
+  try {
+    const stored = Number(localStorage.getItem(KEYS.fontSize));
+    return Number.isFinite(stored) && stored >= FONT_MIN && stored <= FONT_MAX
+      ? stored
+      : FONT_DEFAULT;
+  } catch {
+    return FONT_DEFAULT;
+  }
 }
 
 export function setFontSize(size: number) {
