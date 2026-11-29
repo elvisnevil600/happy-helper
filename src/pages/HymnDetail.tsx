@@ -37,7 +37,7 @@ const HymnDetail = () => {
 
   useEffect(() => {
     if (hymn) record(hymn.number);
-  }, [hymn?.number]);
+  }, [hymn, record]);
 
   const stanzas = useMemo(() => {
     if (!hymn) return [];
