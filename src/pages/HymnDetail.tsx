@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, ChevronLeft, ChevronRight, Heart, Minus, Plus } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Heart, Minus, Plus } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import AppHeader from "@/components/AppHeader";
 import { InstrumentalPlayer } from "@/components/InstrumentalPlayer";
@@ -85,12 +85,20 @@ const HymnDetail = () => {
       <AppHeader />
       <main className="container pb-28 pt-4 md:pt-8 animate-fade-in">
         <div className="mx-auto max-w-3xl">
-          <button
-            onClick={() => navigate(-1)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden /> Back
-          </button>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <button
+              onClick={() => navigate(-1)}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden /> Back
+            </button>
+            <Button asChild variant="outline" className="h-10 rounded-full">
+              <Link to="/?openBook=1">
+                <BookOpen className="mr-2 h-4 w-4" aria-hidden />
+                Opening pages
+              </Link>
+            </Button>
+          </div>
 
           <article className="mt-2 rounded-3xl border border-border/60 bg-card/95 px-5 py-8 shadow-elevated backdrop-blur md:px-12 md:py-12">
             <header className="text-center">
