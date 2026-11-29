@@ -27,6 +27,6 @@ describe("hymn search", () => {
   });
 
   it("returns no results for an unmatched query", () => {
-    expect(searchHymns(hymns, "not-a-hymn")).toEqual([]);
+    expect(searchHymns(hymns, "zzqzx-unmatched")).toEqual([]);
   });
 });
