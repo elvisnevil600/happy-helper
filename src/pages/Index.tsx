@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, BookOpen, Search, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AppHeader from "@/components/AppHeader";
 import CelestialBackground from "@/components/CelestialBackground";
 import HymnCard from "@/components/HymnCard";
@@ -39,6 +39,7 @@ const hasEnteredThisSession = () => {
 
 const Index = () => {
   const { hymns, loading, error } = useHymns();
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [openingPage, setOpeningPage] = useState<number | null>(() => new URLSearchParams(window.location.search).get("openBook") === "1" || !hasEnteredThisSession() ? 0 : null);
 
@@ -54,6 +55,8 @@ const Index = () => {
       // Keep the current visit usable even if browser storage is unavailable.
     }
     setOpeningPage(null);
+    // Remove the one-time deep-link flag so browser Back never reopens the book unexpectedly.
+    navigate("/", { replace: true });
   };
 
   const paper = "relative mx-auto flex min-h-[min(78svh,48rem)] w-full max-w-[34rem] flex-col overflow-hidden border border-stone-300 bg-[#fffdf7] px-7 py-9 text-stone-900 shadow-[0_18px_50px_rgba(45,35,20,0.22)] sm:px-12 sm:py-12";
@@ -112,7 +115,7 @@ const Index = () => {
                 {hymnSections.map((section) => {
                   const firstHymn = hymns.find((h) => h.number === section.start);
                   return (
-                    <Link key={section.title} to={"/hymn/" + section.start} className="flex min-h-9 items-center justify-between gap-3 border-b border-stone-200 py-2 font-serif text-[13px] transition-colors hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800">
+                    <Link key={section.title} to={"/hymn/" + section.start} onClick={() => { try { window.sessionStorage.setItem(ENTRY_SESSION_KEY, "true"); } catch { /* storage unavailable */ } }} className="flex min-h-9 items-center justify-between gap-3 border-b border-stone-200 py-2 font-serif text-[13px] transition-colors hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800">
                       <span className="min-w-0">
                         <span className="block font-semibold">{section.title}</span>
                         <span className="block truncate text-[10px] text-stone-500">{firstHymn ? firstHymn.title : "Wende " + section.start}</span>
