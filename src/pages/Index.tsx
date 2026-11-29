@@ -167,6 +167,12 @@ const Index = () => {
           <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground/80">
             A Ministry of the African Inland Church (AIC)
           </p>
+          <div className="mt-6 flex justify-center">
+            <Button type="button" variant="outline" onClick={() => setOpeningPage(0)}>
+              <BookOpen className="mr-2 h-4 w-4" aria-hidden />
+              Reopen book cover
+            </Button>
+          </div>
         </section>
 
 
