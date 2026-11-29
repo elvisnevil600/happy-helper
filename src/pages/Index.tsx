@@ -12,7 +12,7 @@ import { searchHymns } from "@/services/search/hymnSearch";
 const ENTRY_SESSION_KEY = "luo-hymnal-entry-seen";
 
 const hymnSections = [
-  { title: "Fak gi Dend", start: 1, end: 37 },
+  { title: "Pak gi Dend", start: 1, end: 37 },
   { title: "Wuodh Ja-Kristo", start: 38, end: 80 },
   { title: "Jip gi Geno", start: 81, end: 109 },
   { title: "Lamo", start: 110, end: 137 },
