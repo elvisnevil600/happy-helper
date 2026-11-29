@@ -1,0 +1,52 @@
+name: Security dependency remediation
+
+on:
+  push:
+    branches: [security/dependency-remediation]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remediate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out remediation branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate dependency lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Apply non-breaking security updates
+        continue-on-error: true
+        run: npm audit fix --ignore-scripts
+      - name: Report remaining vulnerabilities
+        continue-on-error: true
+        run: |
+          npm audit --json > npm-audit-after-fix.json || true
+          node --input-type=commonjs -e '
+            const report = require("./npm-audit-after-fix.json");
+            console.log("Remaining vulnerability totals:", JSON.stringify(report.metadata?.vulnerabilities ?? {}));
+            for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+              console.log(JSON.stringify({
+                package: name,
+                severity: item.severity,
+                direct: item.isDirect,
+                range: item.range,
+                fixAvailable: item.fixAvailable
+              }));
+            }
+          '
+      - name: Install exact updated dependencies
+        run: npm ci
+      - name: Run lint
+        run: npm run lint
+      - name: Run tests
+        run: npm test
+      - name: Build production app
+        run: npm run build
