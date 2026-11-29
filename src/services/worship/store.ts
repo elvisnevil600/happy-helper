@@ -37,10 +37,24 @@ function read(): WorshipService[] {
     const raw = localStorage.getItem(KEY);
     const parsed = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (s): s is WorshipService =>
-        s && typeof s.id === "string" && Array.isArray(s.hymns),
-    );
+    return parsed
+      .filter(
+        (s): s is WorshipService =>
+          s &&
+          typeof s.id === "string" &&
+          typeof s.title === "string" &&
+          typeof s.date === "string" &&
+          /^\\d{4}-\\d{2}-\\d{2}$/.test(s.date) &&
+          Number.isFinite(s.createdAt) &&
+          Array.isArray(s.hymns),
+      )
+      .map((s) => ({
+        ...s,
+        title: s.title.trim() || "Untitled service",
+        hymns: s.hymns.filter(
+          (n): n is number => Number.isInteger(n) && n >= 1 && n <= 267,
+        ),
+      }));
   } catch {
     return [];
   }
@@ -108,7 +122,14 @@ export function moveHymnInService(id: string, from: number, to: number) {
   write(
     read().map((s) => {
       if (s.id !== id) return s;
-      if (to < 0 || to >= s.hymns.length) return s;
+      if (
+        !Number.isInteger(from) ||
+        !Number.isInteger(to) ||
+        from < 0 ||
+        from >= s.hymns.length ||
+        to < 0 ||
+        to >= s.hymns.length
+      ) return s;
       const hymns = [...s.hymns];
       const [moved] = hymns.splice(from, 1);
       hymns.splice(to, 0, moved);
