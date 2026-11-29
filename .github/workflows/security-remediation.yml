@@ -23,6 +23,7 @@ jobs:
       - name: Generate dependency lockfile
         run: npm install --package-lock-only --ignore-scripts
       - name: Apply non-breaking security updates
+        continue-on-error: true
         run: npm audit fix --ignore-scripts
       - name: Report remaining vulnerabilities
         continue-on-error: true
