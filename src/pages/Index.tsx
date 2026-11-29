@@ -40,7 +40,7 @@ const hasEnteredThisSession = () => {
 const Index = () => {
   const { hymns, loading, error } = useHymns();
   const [query, setQuery] = useState("");
-  const [openingPage, setOpeningPage] = useState<number | null>(() => hasEnteredThisSession() ? null : 0);
+  const [openingPage, setOpeningPage] = useState<number | null>(() => new URLSearchParams(window.location.search).get("openBook") === "1" || !hasEnteredThisSession() ? 0 : null);
 
   const filtered = useMemo(
     () => searchHymns(hymns, query).map((r) => r.hymn),
