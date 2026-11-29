@@ -55,10 +55,11 @@ function writeJSON(key: Key, value: unknown) {
 
 export function getFavorites(): number[] {
   const value = readJSON<number[]>("favorites", []);
-  return Array.isArray(value) ? value.filter((n) => typeof n === "number") : [];
+  return Array.isArray(value) ? value.filter((n) => Number.isInteger(n) && n >= 1 && n <= 267) : [];
 }
 
 export function toggleFavorite(number: number): number[] {
+  if (!Number.isInteger(number) || number < 1 || number > 267) return getFavorites();
   const prev = getFavorites();
   const next = prev.includes(number)
     ? prev.filter((n) => n !== number)
@@ -71,10 +72,11 @@ export function toggleFavorite(number: number): number[] {
 
 export function getRecent(): number[] {
   const value = readJSON<number[]>("recent", []);
-  return Array.isArray(value) ? value.filter((n) => typeof n === "number") : [];
+  return Array.isArray(value) ? value.filter((n) => Number.isInteger(n) && n >= 1 && n <= 267) : [];
 }
 
 export function recordView(number: number): number[] {
+  if (!Number.isInteger(number) || number < 1 || number > 267) return getRecent();
   const next = [number, ...getRecent().filter((n) => n !== number)].slice(
     0,
     RECENT_LIMIT,
