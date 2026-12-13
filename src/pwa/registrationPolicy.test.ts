@@ -72,4 +72,12 @@ describe("service worker registration policy", () => {
       ),
     ).toBe(true);
   });
+
+  it("does not block preview-like names on unrelated domains", () => {
+    expect(
+      shouldRegisterServiceWorker(
+        context({ hostname: "preview-v2--hymnal.example.org" }),
+      ),
+    ).toBe(true);
+  });
 });

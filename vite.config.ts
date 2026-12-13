@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      injectRegister: false,
+      injectRegister: null,
       includeAssets: ["favicon.png", "apple-touch-icon.png"],
       manifest: {
         id: "/",
@@ -52,9 +52,10 @@ export default defineConfig(({ mode }) => ({
           {
             urlPattern: ({ url, sameOrigin }) =>
               sameOrigin && url.pathname.startsWith("/__l5e/assets-v1/"),
-            handler: "CacheFirst",
+            handler: "NetworkFirst",
             options: {
               cacheName: "luo-hymnal-cover-assets",
+              networkTimeoutSeconds: 3,
               expiration: { maxEntries: 10, maxAgeSeconds: 365 * 24 * 60 * 60 },
             },
           },
