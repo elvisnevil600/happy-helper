@@ -88,8 +88,8 @@ const WorshipService = () => {
             <Button className="mt-5 h-12 rounded-full bg-[#d4bd78] px-6 font-semibold text-[#20382b] hover:bg-[#e2ce91]" disabled={ordered.length === 0} onClick={() => { setIndex(0); setPresenting(true); }}><Play className="mr-2 h-4 w-4" /> Start worship</Button>
           </header>
 
-          <section className="mt-8 rounded-[1.75rem] border border-[#c9b77e]/50 bg-[#f8f3e6] p-5 text-[#263b30] shadow-soft sm:p-7">
-            <div className="flex items-center justify-between gap-3"><div><h2 className="font-display text-xl font-semibold">Order of hymns</h2><p className="mt-1 text-xs text-[#737765]">Arrange the sequence for your gathering.</p></div><span className="rounded-full bg-[#eae2cc] px-3 py-1 text-xs font-semibold text-[#52634f]">{ordered.length} selected</span></div>
+          <section aria-labelledby="hymn-order-heading" className="mt-8 rounded-[1.75rem] border border-[#c9b77e]/60 bg-[#f8f3e6] p-5 text-[#263b30] shadow-[0_18px_45px_-30px_rgba(35,69,54,0.55)] sm:p-7">
+            <div className="flex items-center justify-between gap-3"><div><h2 id="hymn-order-heading" className="font-display text-xl font-semibold">Order of hymns</h2><p className="mt-1 text-xs text-[#737765]">Arrange the sequence for your gathering.</p></div><span className="rounded-full bg-[#eae2cc] px-3 py-1 text-xs font-semibold text-[#52634f]">{ordered.length} selected</span></div>
             {ordered.length === 0 ? (
               <p className="mt-5 rounded-2xl border border-dashed border-[#c9b77e] px-5 py-8 text-center text-sm text-[#737765]">No hymns added yet. Search the hymnal below to begin.</p>
             ) : (
@@ -109,7 +109,7 @@ const WorshipService = () => {
             )}
           </section>
 
-          <section className="mt-8">
+          <section aria-label="Search and add hymns" className="mt-9">
             <h2 className="font-display text-xl font-semibold text-foreground">Add hymns</h2>
             <p className="mt-1 text-sm text-muted-foreground">Search by hymn number, title or lyrics.</p>
             <div className="relative mt-3">
@@ -118,10 +118,10 @@ const WorshipService = () => {
               <Input id="worship-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search the hymnal…" className="h-12 rounded-full border-border/70 bg-card/90 pl-11 pr-5 text-base shadow-soft" />
             </div>
             {results.length > 0 && (
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-4 space-y-2">
                 {results.map((h) => {
                   const added = service.hymns.includes(h.number);
-                  return <li key={h.number} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card/80 p-3"><span className="w-10 shrink-0 text-center font-display text-sm font-semibold text-brand">{h.number}</span><span className="min-w-0 flex-1 truncate text-sm text-foreground">{h.title}</span><Button size="sm" variant={added ? "secondary" : "default"} className={cn("h-10 shrink-0 rounded-full px-4")} disabled={added} onClick={() => addHymn(h.number)}><Plus className="mr-1 h-4 w-4" />{added ? "Added" : "Add"}</Button></li>;
+                  return <li key={h.number} className="flex items-center gap-3 rounded-2xl border border-[#c9b77e]/40 bg-[#f8f3e6]/90 p-3 shadow-sm transition-colors hover:border-[#bda76c]"><span className="w-10 shrink-0 text-center font-display text-sm font-semibold text-brand">{h.number}</span><span className="min-w-0 flex-1 truncate text-sm text-foreground">{h.title}</span><Button size="sm" variant={added ? "secondary" : "default"} className={cn("h-10 shrink-0 rounded-full px-4")} disabled={added} onClick={() => addHymn(h.number)}><Plus className="mr-1 h-4 w-4" />{added ? "Added" : "Add"}</Button></li>;
                 })}
               </ul>
             )}
