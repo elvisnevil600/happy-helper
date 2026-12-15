@@ -9,15 +9,58 @@ const amounts = supportSettings.presetAmounts;
 
 const Support = () => {
   const [amount, setAmount] = useState("100");
-  const [copied, setCopied] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
 
   const parsedAmount = Number(amount);
   const validAmount = Number.isInteger(parsedAmount) && parsedAmount >= supportSettings.minimumAmount && parsedAmount <= supportSettings.maximumAmount;
+  const validPhone = /^(?:0[17]\d{8}|254[17]\d{8}|[17]\d{8})$/.test(phone.replace(/[\s+()-]/g, ""));
 
-  const copyNumber = async () => {
-    if (!supportSettings.phoneNumber) return;
-    await navigator.clipboard.writeText(supportSettings.phoneNumber);
-    setCopied(true);
+  const startPayment = async () => {
+    if (!validAmount || !validPhone || busy) return;
+    setBusy(true);
+    setStatus("Sending your request to Safaricom sandbox...");
+    try {
+      const response = await fetch("/api/mpesa/stkpush", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: parsedAmount, phone }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.accepted || !data.checkoutRequestId) {
+        throw new Error(data.error || data.responseDescription || "Safaricom did not accept the request.");
+      }
+
+      setStatus("Request accepted by the sandbox. Check your test phone. Waiting for the transaction result...");
+      let finalMessage = "The request is still pending. No payment has been confirmed.";
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 4000));
+        const queryResponse = await fetch("/api/mpesa/status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ checkoutRequestId: data.checkoutRequestId }),
+        });
+        const query = await queryResponse.json();
+        if (!queryResponse.ok) {
+          finalMessage = query.error || "Could not verify the payment status.";
+          continue;
+        }
+        if (String(query.resultCode) === "0") {
+          finalMessage = "Sandbox payment confirmed successfully.";
+          break;
+        }
+        if (query.resultCode !== null && query.resultCode !== undefined) {
+          finalMessage = "Sandbox payment was not completed: " + (query.resultDescription || "Safaricom returned an unsuccessful result.");
+          break;
+        }
+      }
+      setStatus(finalMessage);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -76,30 +119,44 @@ const Support = () => {
             <div className="flex items-start gap-3">
               <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-foreground">Send voluntary support via M-Pesa</p>
+                <p className="text-sm font-semibold text-foreground">Pay with M-Pesa STK Push</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  On your phone, open M-Pesa, choose Send Money, enter the recipient number below, and enter your chosen amount.
+                  Enter the M-Pesa number that should receive the payment prompt. Review the amount and recipient shown on your phone before entering your PIN.
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <p className="text-lg font-semibold tracking-wide text-foreground">{supportSettings.phoneNumber}</p>
-                  <Button type="button" variant="outline" size="sm" onClick={copyNumber}>
-                    {copied ? "Number copied" : "Copy number"}
-                  </Button>
-                </div>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Amount selected: {validAmount ? `KES ${parsedAmount.toLocaleString()}` : "Please enter a valid amount"}.
-                </p>
+                <label htmlFor="support-phone" className="mb-2 mt-4 block text-sm font-medium text-foreground">
+                  M-Pesa phone number
+                </label>
+                <Input
+                  id="support-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  placeholder="07XXXXXXXX or 2547XXXXXXXX"
+                />
+                {!validPhone && phone.length > 0 && (
+                  <p className="mt-2 text-xs text-destructive">Enter a valid Kenyan mobile number.</p>
+                )}
+                <Button className="mt-4 w-full" type="button" onClick={startPayment} disabled={!validAmount || !validPhone || busy}>
+                  {busy ? "Processing..." : "Pay with M-Pesa"}
+                </Button>
+                {status && (
+                  <p role="status" aria-live="polite" className="mt-3 rounded-lg bg-muted/60 p-3 text-sm text-foreground">
+                    {status}
+                  </p>
+                )}
               </div>
             </div>
           </div>
 
           <div className="mt-4 rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
-            This is a manual M-Pesa Send Money process. The website does not initiate, receive, or verify payments automatically. Always confirm the recipient name shown by M-Pesa before entering your PIN.
+            Sandbox testing only. This does not collect real contributions. A request being accepted is not proof of payment; the website waits for a transaction result from Safaricom.
           </div>
 
           <div className="mt-6 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-muted-foreground">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            <span>Supporting is optional. The hymns remain freely accessible. The receiving account should remain under the oversight of the authorised AIC representative or guardian.</span>
+            <span>Supporting is optional. The hymns remain freely accessible. Real payments must only be enabled after approval of the receiving AIC account and oversight by an authorised adult.</span>
           </div>
         </section>
       </main>
