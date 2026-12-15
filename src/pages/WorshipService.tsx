@@ -47,7 +47,7 @@ const WorshipService = () => {
     const hymn = ordered[Math.min(index, ordered.length - 1)];
     const fontSize = getFontSize();
     return (
-      <div className="fixed inset-0 z-50 flex flex-col bg-[#183528] text-[#f8f3e6]">
+      <div className="worship-presentation fixed inset-0 z-50 flex flex-col bg-[#183528] text-[#f8f3e6]">
         <div className="flex items-center justify-between border-b border-[#c9b77e]/30 px-4 py-3">
           <div><p className="text-[10px] uppercase tracking-[0.25em] text-[#d8c58d]">AIC Digital Hymnal</p><span className="text-sm text-[#e7e8dc]/80">{index + 1} of {ordered.length}</span></div>
           <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresenting(false)} aria-label="Exit worship mode"><X className="h-5 w-5" /></Button>
