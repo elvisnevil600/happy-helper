@@ -4,103 +4,79 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Luo Hymnal — AIC Design System
-  Deep navy surfaces, AIC red accents, crisp light text. All colors HSL.
-*/
-
+/* Luo Hymnal — forest green, warm parchment and muted gold. */
 @layer base {
   :root {
-    /* Deep navy #0F172A base with AIC red #C8102E accent */
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-
-    --card: 221 39% 16%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 221 39% 16%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 350 86% 42%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 26% 21%;
-    --secondary-foreground: 210 40% 96%;
-
-    --muted: 220 24% 20%;
-    --muted-foreground: 215 20% 72%;
-
-    --accent: 350 86% 42%;
-    --accent-foreground: 0 0% 100%;
-
-    --brand: 350 86% 42%;
-    --brand-soft: 350 76% 58%;
-    --brand-deep: 350 88% 34%;
-
-    --destructive: 350 86% 46%;
+    --background: 150 25% 9%;
+    --foreground: 43 35% 94%;
+    --card: 150 22% 14%;
+    --card-foreground: 43 35% 94%;
+    --popover: 150 22% 14%;
+    --popover-foreground: 43 35% 94%;
+    --primary: 43 55% 68%;
+    --primary-foreground: 151 32% 13%;
+    --secondary: 150 19% 20%;
+    --secondary-foreground: 43 35% 94%;
+    --muted: 150 18% 18%;
+    --muted-foreground: 145 12% 70%;
+    --accent: 43 48% 58%;
+    --accent-foreground: 151 32% 13%;
+    --brand: 151 35% 25%;
+    --brand-soft: 43 58% 70%;
+    --brand-deep: 151 38% 17%;
+    --destructive: 0 62% 48%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 218 28% 24%;
-    --input: 218 28% 24%;
-    --ring: 350 86% 52%;
-
+    --border: 43 25% 29%;
+    --input: 43 20% 30%;
+    --ring: 43 55% 68%;
     --radius: 1rem;
-
-    --gradient-brand: linear-gradient(135deg, hsl(350 86% 48%) 0%, hsl(350 88% 34%) 100%);
-    --gradient-night: linear-gradient(180deg, hsl(222 47% 13%) 0%, hsl(222 47% 9%) 100%);
-    --gradient-surface: linear-gradient(180deg, hsl(221 39% 18%) 0%, hsl(221 39% 14%) 100%);
-
-    --shadow-elevated: 0 24px 60px -24px hsl(222 60% 4% / 0.75);
-    --shadow-glow: 0 10px 30px -10px hsl(350 86% 42% / 0.55);
-    --shadow-soft: 0 6px 22px -12px hsl(222 60% 4% / 0.6);
-
+    --gradient-brand: linear-gradient(135deg, hsl(151 35% 29%) 0%, hsl(151 38% 17%) 100%);
+    --gradient-night: linear-gradient(180deg, hsl(150 25% 12%) 0%, hsl(150 28% 7%) 100%);
+    --gradient-surface: linear-gradient(180deg, hsl(150 22% 16%) 0%, hsl(150 24% 12%) 100%);
+    --shadow-elevated: 0 24px 60px -24px hsl(150 45% 3% / 0.78);
+    --shadow-glow: 0 8px 26px -10px hsl(43 55% 55% / 0.25);
+    --shadow-soft: 0 6px 22px -12px hsl(150 45% 3% / 0.65);
     --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 350 86% 42%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 26% 21%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 218 28% 24%;
-    --sidebar-ring: 350 86% 52%;
+    --sidebar-background: 150 25% 9%;
+    --sidebar-foreground: 43 35% 94%;
+    --sidebar-primary: 43 55% 68%;
+    --sidebar-primary-foreground: 151 32% 13%;
+    --sidebar-accent: 150 19% 20%;
+    --sidebar-accent-foreground: 43 35% 94%;
+    --sidebar-border: 43 25% 29%;
+    --sidebar-ring: 43 55% 68%;
   }
 
-  /* Light reading mode */
   .light {
-    --background: 210 33% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 350 86% 42%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 213 30% 94%;
-    --secondary-foreground: 222 47% 14%;
-    --muted: 213 30% 94%;
-    --muted-foreground: 217 19% 40%;
-    --accent: 350 86% 42%;
-    --accent-foreground: 0 0% 100%;
-    --border: 214 24% 88%;
-    --input: 214 24% 88%;
-    --brand: 350 86% 42%;
-    --brand-soft: 350 76% 52%;
-    --brand-deep: 350 88% 38%;
+    --background: 42 38% 96%;
+    --foreground: 151 30% 16%;
+    --card: 42 45% 99%;
+    --card-foreground: 151 30% 16%;
+    --popover: 42 45% 99%;
+    --popover-foreground: 151 30% 16%;
+    --primary: 151 35% 25%;
+    --primary-foreground: 42 45% 97%;
+    --secondary: 42 28% 90%;
+    --secondary-foreground: 151 30% 16%;
+    --muted: 42 25% 91%;
+    --muted-foreground: 150 12% 38%;
+    --accent: 43 48% 58%;
+    --accent-foreground: 151 32% 13%;
+    --border: 43 24% 78%;
+    --input: 43 24% 78%;
+    --brand: 151 35% 25%;
+    --brand-soft: 151 35% 25%;
+    --brand-deep: 151 38% 17%;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
 
   body {
     @apply bg-background text-foreground;
     font-family: 'Source Sans 3', system-ui, sans-serif;
     background-image:
-      radial-gradient(ellipse at top, hsl(350 86% 42% / 0.14), transparent 55%),
-      radial-gradient(ellipse at bottom right, hsl(222 47% 30% / 0.35), transparent 60%);
+      radial-gradient(ellipse at top, hsl(43 45% 55% / 0.07), transparent 55%),
+      radial-gradient(ellipse at bottom right, hsl(151 35% 28% / 0.25), transparent 60%);
     background-attachment: fixed;
   }
 
@@ -118,7 +94,6 @@
   .shadow-glow { box-shadow: var(--shadow-glow); }
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .text-brand { color: hsl(var(--brand-soft)); }
-
   .rule::after {
     content: "";
     display: block;
