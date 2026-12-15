@@ -11,6 +11,7 @@ import Worship from "./pages/Worship.tsx";
 import WorshipService from "./pages/WorshipService.tsx";
 import Support from "./pages/Support.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import ChurchAuth from "./pages/ChurchAuth.tsx";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/worship" element={<Worship />} />
           <Route path="/worship/:id" element={<WorshipService />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/church/login" element={<ChurchAuth />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
