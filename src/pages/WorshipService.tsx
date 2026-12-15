@@ -21,6 +21,7 @@ const WorshipService = () => {
   const [query, setQuery] = useState("");
   const [presenting, setPresenting] = useState(false);
   const [index, setIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState<"next" | "previous">("next");
   const [presentationFontSize, setPresentationFontSize] = useState(getFontSize);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const presentationRef = useRef<HTMLDivElement>(null);
@@ -46,6 +47,11 @@ const WorshipService = () => {
     }
   }, []);
 
+  const navigateSlide = useCallback((direction: -1 | 1) => {
+    setSlideDirection(direction === 1 ? "next" : "previous");
+    setIndex((current) => Math.min(ordered.length - 1, Math.max(0, current + direction)));
+  }, [ordered.length]);
+
   const adjustPresentationFontSize = useCallback((change: number) => {
     const next = Math.min(FONT_MAX, Math.max(FONT_MIN, presentationFontSize + change));
     setPresentationFontSize(next);
@@ -65,10 +71,10 @@ const WorshipService = () => {
       }
       if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
         event.preventDefault();
-        setIndex((current) => Math.min(ordered.length - 1, current + 1));
+        navigateSlide(1);
       } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
         event.preventDefault();
-        setIndex((current) => Math.max(0, current - 1));
+        navigateSlide(-1);
       } else if (event.key.toLowerCase() === "f") {
         event.preventDefault();
         void toggleFullscreen();
@@ -81,7 +87,7 @@ const WorshipService = () => {
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [presenting, ordered.length, toggleFullscreen, adjustPresentationFontSize]);
+  }, [presenting, ordered.length, toggleFullscreen, adjustPresentationFontSize, navigateSlide]);
 
   useEffect(() => {
     const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -133,7 +139,7 @@ const WorshipService = () => {
           </div>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:py-10">
-          <article key={hymn.number} className="worship-slide relative mx-auto max-w-4xl rounded-[2rem] border border-[#c9b77e] bg-[#f8f3e6] text-[#263b30] shadow-2xl">
+          <article key={hymn.number} className={`worship-slide worship-slide-${slideDirection} relative mx-auto max-w-4xl rounded-[2rem] border border-[#c9b77e] bg-[#f8f3e6] text-[#263b30] shadow-2xl`}>
             <div className="pointer-events-none absolute inset-3 rounded-[1.45rem] border border-[#c9b77e]/70" />
             <div className="relative px-6 py-10 sm:px-12 sm:py-14">
               <header className="text-center">
@@ -149,8 +155,8 @@ const WorshipService = () => {
         </div>
         <div className="border-t border-[#c9b77e]/30 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" className="h-14 rounded-2xl border-[#c9b77e]/50 bg-white/5 text-[#f8f3e6] hover:bg-white/10" disabled={index === 0} onClick={() => setIndex((i) => Math.max(0, i - 1))}><ChevronLeft className="mr-1 h-5 w-5" /> Previous</Button>
-            <Button className="h-14 rounded-2xl bg-[#d4bd78] text-[#20382b] hover:bg-[#e2ce91]" disabled={index >= ordered.length - 1} onClick={() => setIndex((i) => Math.min(ordered.length - 1, i + 1))}>Next <ChevronRight className="ml-1 h-5 w-5" /></Button>
+            <Button variant="outline" className="h-14 rounded-2xl border-[#c9b77e]/50 bg-white/5 text-[#f8f3e6] hover:bg-white/10" disabled={index === 0} onClick={() => navigateSlide(-1)}><ChevronLeft className="mr-1 h-5 w-5" /> Previous</Button>
+            <Button className="h-14 rounded-2xl bg-[#d4bd78] text-[#20382b] hover:bg-[#e2ce91]" disabled={index >= ordered.length - 1} onClick={() => navigateSlide(1)}>Next <ChevronRight className="ml-1 h-5 w-5" /></Button>
           </div>
           <p className="mt-2 text-center text-[10px] text-[#d8c58d]/80">Keyboard: ← / → to change hymn · F for fullscreen · Esc to exit</p>
         </div>
@@ -168,7 +174,7 @@ const WorshipService = () => {
             <div className="flex items-center gap-3 text-[#e3cf93]"><ListMusic className="h-5 w-5" /><span className="text-[10px] font-semibold uppercase tracking-[0.3em]">Order of worship</span></div>
             <h1 className="mt-3 font-display text-2xl font-semibold sm:text-4xl">{service.title}</h1>
             <p className="mt-2 flex items-center gap-2 text-sm text-[#e7e8dc]/80"><CalendarDays className="h-4 w-4" />{service.date} <span className="mx-1 text-[#c9b77e]">·</span>{ordered.length} hymn{ordered.length === 1 ? "" : "s"}</p>
-            <Button className="mt-5 h-12 rounded-full bg-[#d4bd78] px-6 font-semibold text-[#20382b] hover:bg-[#e2ce91]" disabled={ordered.length === 0} onClick={() => { setIndex(0); setPresenting(true); }}><Play className="mr-2 h-4 w-4" /> Start worship</Button>
+            <Button className="mt-5 h-12 rounded-full bg-[#d4bd78] px-6 font-semibold text-[#20382b] hover:bg-[#e2ce91]" disabled={ordered.length === 0} onClick={() => { setIndex(0); setSlideDirection("next"); setPresenting(true); }}><Play className="mr-2 h-4 w-4" /> Start worship</Button>
           </header>
 
           <section aria-labelledby="hymn-order-heading" className="mt-8 rounded-[1.75rem] border border-[#c9b77e]/60 bg-[#f8f3e6] p-5 text-[#263b30] shadow-[0_18px_45px_-30px_rgba(35,69,54,0.55)] sm:p-7">
