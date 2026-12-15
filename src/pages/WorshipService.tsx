@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
-  Plus, Play, Search, Trash2, X, ListMusic, CalendarDays,
+  Plus, Play, Search, Trash2, X, ListMusic, CalendarDays, Maximize2, Minimize2, Minus,
 } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import CelestialBackground from "@/components/CelestialBackground";
@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { useHymns } from "@/hooks/useHymns";
 import { useWorshipService } from "@/hooks/useWorshipServices";
 import { searchHymns } from "@/services/search/hymnSearch";
-import { getFontSize } from "@/services/personalLibrary/store";
+import { FONT_MAX, FONT_MIN, getFontSize, setFontSize } from "@/services/personalLibrary/store";
 import { cn } from "@/lib/utils";
 
 const WorshipService = () => {
@@ -21,6 +21,75 @@ const WorshipService = () => {
   const [query, setQuery] = useState("");
   const [presenting, setPresenting] = useState(false);
   const [index, setIndex] = useState(0);
+  const [presentationFontSize, setPresentationFontSize] = useState(getFontSize);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const presentationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!presenting) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest("button, a, input, textarea, select")) return;
+
+      if (event.key === "Escape") {
+        setPresenting(false);
+        return;
+      }
+      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+        event.preventDefault();
+        setIndex((current) => Math.min(ordered.length - 1, current + 1));
+      } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        setIndex((current) => Math.max(0, current - 1));
+      } else if (event.key.toLowerCase() === "f") {
+        event.preventDefault();
+        void toggleFullscreen();
+      } else if (event.key === "+" || event.key === "=") {
+        setPresentationFontSize((current) => {
+          const next = Math.min(FONT_MAX, current + 1);
+          setFontSize(next);
+          return next;
+        });
+      } else if (event.key === "-") {
+        setPresentationFontSize((current) => {
+          const next = Math.max(FONT_MIN, current - 1);
+          setFontSize(next);
+          return next;
+        });
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [presenting, ordered.length]);
+
+  useEffect(() => {
+    const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await presentationRef.current?.requestFullscreen();
+      }
+    } catch {
+      // Fullscreen may be unavailable in some browsers or embedded contexts.
+    }
+  };
+
+  const closePresentation = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+    } catch {
+      // Continue closing the presentation if fullscreen exit is unavailable.
+    }
+    setPresenting(false);
+  };
 
   const ordered = useMemo(
     () => (service?.hymns ?? []).map((n) => hymns.find((h) => h.number === n)).filter(Boolean) as typeof hymns,
@@ -45,12 +114,25 @@ const WorshipService = () => {
 
   if (presenting && ordered.length > 0) {
     const hymn = ordered[Math.min(index, ordered.length - 1)];
-    const fontSize = getFontSize();
     return (
-      <div className="worship-presentation fixed inset-0 z-50 flex flex-col bg-[#183528] text-[#f8f3e6]">
-        <div className="flex items-center justify-between border-b border-[#c9b77e]/30 px-4 py-3">
-          <div><p className="text-[10px] uppercase tracking-[0.25em] text-[#d8c58d]">AIC Digital Hymnal</p><span className="text-sm text-[#e7e8dc]/80">{index + 1} of {ordered.length}</span></div>
-          <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresenting(false)} aria-label="Exit worship mode"><X className="h-5 w-5" /></Button>
+      <div ref={presentationRef} className="worship-presentation fixed inset-0 z-50 flex flex-col bg-[#183528] text-[#f8f3e6]">
+        <div className="border-b border-[#c9b77e]/30">
+          <div className="flex items-center justify-between gap-3 px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-[#d8c58d]">AIC Digital Hymnal</p>
+              <p className="truncate text-sm text-[#e7e8dc]/80">{service.title} · Hymn {index + 1} of {ordered.length}</p>
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresentationFontSize((current) => { const next = Math.max(FONT_MIN, current - 1); setFontSize(next); return next; })} aria-label="Decrease lyric text size" disabled={presentationFontSize <= FONT_MIN}><Minus className="h-4 w-4" /></Button>
+              <span className="min-w-8 text-center text-xs tabular-nums text-[#e7e8dc]/80" aria-live="polite">{presentationFontSize}</span>
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresentationFontSize((current) => { const next = Math.min(FONT_MAX, current + 1); setFontSize(next); return next; })} aria-label="Increase lyric text size" disabled={presentationFontSize >= FONT_MAX}><Plus className="h-4 w-4" /></Button>
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => void toggleFullscreen()} aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}>{isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</Button>
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => void closePresentation()} aria-label="Exit worship mode"><X className="h-5 w-5" /></Button>
+            </div>
+          </div>
+          <div className="h-1 w-full bg-white/10" role="progressbar" aria-label="Worship presentation progress" aria-valuemin={0} aria-valuemax={ordered.length} aria-valuenow={index + 1}>
+            <div className="h-full bg-[#d4bd78] transition-[width] duration-300 ease-out" style={{ width: `${((index + 1) / ordered.length) * 100}%` }} />
+          </div>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:py-10">
           <article key={hymn.number} className="worship-slide relative mx-auto max-w-4xl rounded-[2rem] border border-[#c9b77e] bg-[#f8f3e6] text-[#263b30] shadow-2xl">
@@ -62,14 +144,17 @@ const WorshipService = () => {
                 <h1 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">{hymn.title}</h1>
                 <div className="mx-auto mt-5 flex items-center justify-center gap-3"><span className="h-px w-12 bg-[#c4ad70]" /><span className="h-2 w-2 rotate-45 border border-[#a78c4c]" /><span className="h-px w-12 bg-[#c4ad70]" /></div>
               </header>
-              <div className="mx-auto mt-8 max-w-2xl whitespace-pre-line text-center leading-[1.9]" style={{ fontSize: fontSize + "px" }}>{hymn.lyrics}</div>
+              <div className="mx-auto mt-8 max-w-2xl whitespace-pre-line text-center leading-[1.9]" style={{ fontSize: presentationFontSize + "px" }}>{hymn.lyrics}</div>
               <footer className="mt-12 text-center text-[9px] font-semibold uppercase tracking-[0.3em] text-[#8a7440]">Sing unto the Lord</footer>
             </div>
           </article>
         </div>
-        <div className="grid grid-cols-2 gap-3 border-t border-[#c9b77e]/30 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          <Button variant="outline" className="h-14 rounded-2xl border-[#c9b77e]/50 bg-white/5 text-[#f8f3e6] hover:bg-white/10" disabled={index === 0} onClick={() => setIndex((i) => Math.max(0, i - 1))}><ChevronLeft className="mr-1 h-5 w-5" /> Previous</Button>
-          <Button className="h-14 rounded-2xl bg-[#d4bd78] text-[#20382b] hover:bg-[#e2ce91]" disabled={index >= ordered.length - 1} onClick={() => setIndex((i) => Math.min(ordered.length - 1, i + 1))}>Next <ChevronRight className="ml-1 h-5 w-5" /></Button>
+        <div className="border-t border-[#c9b77e]/30 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="outline" className="h-14 rounded-2xl border-[#c9b77e]/50 bg-white/5 text-[#f8f3e6] hover:bg-white/10" disabled={index === 0} onClick={() => setIndex((i) => Math.max(0, i - 1))}><ChevronLeft className="mr-1 h-5 w-5" /> Previous</Button>
+            <Button className="h-14 rounded-2xl bg-[#d4bd78] text-[#20382b] hover:bg-[#e2ce91]" disabled={index >= ordered.length - 1} onClick={() => setIndex((i) => Math.min(ordered.length - 1, i + 1))}>Next <ChevronRight className="ml-1 h-5 w-5" /></Button>
+          </div>
+          <p className="mt-2 text-center text-[10px] text-[#d8c58d]/80">Keyboard: ← / → to change hymn · F for fullscreen · Esc to exit</p>
         </div>
       </div>
     );
