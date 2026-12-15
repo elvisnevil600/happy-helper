@@ -95,7 +95,7 @@ const Support = () => {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {amounts.map((value) => (
                 <button key={value} type="button" onClick={() => setAmount(String(value))} aria-pressed={amount === String(value)}
-                  className={\`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring \${amount === String(value) ? "border-primary bg-primary/10 text-foreground" : "border-border bg-background text-muted-foreground hover:border-primary/50"}\`}>
+                  className={"rounded-xl border px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " + (amount === String(value) ? "border-primary bg-primary/10 text-foreground" : "border-border bg-background text-muted-foreground hover:border-primary/50")}>
                   KES {value}
                 </button>
               ))}
