@@ -52,8 +52,9 @@ const HymnDetail = () => {
       <>
         <CelestialBackground />
         <AppHeader />
-        <main className="container py-20 text-center text-muted-foreground">
-          Loading…
+        <main className="container py-24 text-center text-muted-foreground">
+          <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-2 border-brand/30 border-t-brand" />
+          Preparing the hymnal…
         </main>
       </>
     );
@@ -64,11 +65,17 @@ const HymnDetail = () => {
       <>
         <CelestialBackground />
         <AppHeader />
-        <main className="container py-20 text-center">
-          <p className="text-muted-foreground">Hymn not found.</p>
-          <Button asChild variant="link" className="mt-4">
-            <Link to="/">Back to all hymns</Link>
-          </Button>
+        <main className="container py-24 text-center">
+          <div className="mx-auto max-w-md rounded-3xl border border-border/60 bg-card/90 p-10 shadow-elevated">
+            <BookOpen className="mx-auto h-10 w-10 text-brand" />
+            <h1 className="mt-4 font-display text-2xl font-semibold">Hymn not found</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              This hymn may have moved or the number may be incorrect.
+            </p>
+            <Button asChild className="mt-6 rounded-full">
+              <Link to="/">Return to the hymnal</Link>
+            </Button>
+          </div>
         </main>
       </>
     );
@@ -77,22 +84,22 @@ const HymnDetail = () => {
   const fav = isFavorite(hymn.number);
   const prev = hymns.find((h) => h.number === num - 1);
   const next = hymns.find((h) => h.number === num + 1);
-  const truncate = (t: string) => (t.length > 20 ? t.slice(0, 20) + "…" : t);
+  const truncate = (t: string) => (t.length > 24 ? t.slice(0, 24) + "…" : t);
 
   return (
     <>
       <CelestialBackground />
       <AppHeader />
-      <main className="container pb-28 pt-4 md:pt-8 animate-fade-in">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+      <main className="container animate-fade-in pb-28 pt-5 md:pt-9">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <button
               onClick={() => navigate(-1)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden /> Back
             </button>
-            <Button asChild variant="outline" className="h-10 rounded-full">
+            <Button asChild variant="outline" className="h-10 rounded-full border-brand/30 bg-card/70 px-4">
               <Link to="/?openBook=1">
                 <BookOpen className="mr-2 h-4 w-4" aria-hidden />
                 Opening pages
@@ -100,135 +107,139 @@ const HymnDetail = () => {
             </Button>
           </div>
 
-          <article className="mt-2 rounded-3xl border border-border/60 bg-card/95 px-5 py-8 shadow-elevated backdrop-blur md:px-12 md:py-12">
-            <header className="text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand shadow-glow md:h-16 md:w-16">
-                <span className="font-display text-xl font-semibold text-primary-foreground md:text-2xl">
-                  {hymn.number}
-                </span>
-              </span>
-              <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-brand">
-                Hymn
-              </p>
-              <h1 className="mt-3 font-display text-2xl font-semibold leading-snug text-foreground md:text-4xl">
-                {hymn.title}
-              </h1>
-            </header>
+          <article className="relative overflow-hidden rounded-[2rem] border border-[#d8c99e] bg-[#f8f3e6] text-[#26352b] shadow-[0_28px_80px_-30px_rgba(0,0,0,0.65)]">
+            <div className="pointer-events-none absolute inset-3 rounded-[1.45rem] border border-[#c9b77e]/70" aria-hidden />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#c9b77e]/30" aria-hidden />
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 border-y border-border/50 py-4">
-              <Button
-                variant={fav ? "default" : "outline"}
-                onClick={() => toggle(hymn.number)}
-                aria-pressed={fav}
-                className={cn(
-                  "h-11 rounded-full px-5",
-                  fav && "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-                )}
-              >
-                <Heart className={cn("mr-2 h-4 w-4", fav && "fill-current")} aria-hidden />
-                {fav ? "Saved" : "Save"}
-              </Button>
-              <div className="flex items-center gap-1 rounded-full border border-border/60 bg-background/60 p-1">
+            <div className="relative px-6 py-10 sm:px-12 sm:py-14 md:px-20">
+              <header className="text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#b69a55] bg-[#234536] text-[#f4e6b8] shadow-lg">
+                  <span className="font-display text-2xl font-semibold">{hymn.number}</span>
+                </div>
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#8a7440]">
+                  African Inland Church · Dholuo Hymnal
+                </p>
+                <h1 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-[#243b30] sm:text-4xl md:text-5xl">
+                  {hymn.title}
+                </h1>
+                <div className="mx-auto mt-6 flex items-center justify-center gap-3" aria-hidden>
+                  <span className="h-px w-12 bg-[#c4ad70]" />
+                  <span className="h-2 w-2 rotate-45 border border-[#a78c4c]" />
+                  <span className="h-px w-12 bg-[#c4ad70]" />
+                </div>
+              </header>
+
+              <div className="my-8 flex flex-wrap items-center justify-center gap-3 border-y border-[#d8c99e] py-4">
                 <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9 rounded-full"
-                  onClick={() => setFontSize((s) => Math.max(FONT_MIN, s - 2))}
-                  aria-label="Decrease text size"
+                  variant="outline"
+                  onClick={() => toggle(hymn.number)}
+                  aria-pressed={fav}
+                  className={cn(
+                    "h-10 rounded-full border-[#c8b77f] bg-transparent px-5 text-[#34513f] hover:bg-[#eae2cc]",
+                    fav && "border-[#9c3d3d] bg-[#f1dfd9] text-[#8f3030] hover:bg-[#ead2cb]",
+                  )}
                 >
-                  <Minus className="h-4 w-4" />
+                  <Heart className={cn("mr-2 h-4 w-4", fav && "fill-current")} aria-hidden />
+                  {fav ? "Saved to favourites" : "Save hymn"}
                 </Button>
-                <span className="w-12 text-center text-xs text-muted-foreground">
-                  {fontSize}px
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9 rounded-full"
-                  onClick={() => setFontSize((s) => Math.min(FONT_MAX, s + 2))}
-                  aria-label="Increase text size"
-                >
-                  <Plus className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-
-            <InstrumentalPlayer hymnNumber={hymn.number} />
-
-            <div
-              className="mx-auto mt-8 max-w-xl space-y-7 text-foreground md:mt-10"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.85 }}
-            >
-              {stanzas.map((stanza, i) => {
-                const lines = stanza.split("\n");
-                const firstLine = lines[0];
-                const numMatch = firstLine.match(/^(\d+)\.\s*(.*)/);
-                const stanzaNum = numMatch ? numMatch[1] : null;
-                const rest = numMatch ? [numMatch[2], ...lines.slice(1)] : lines;
-                const isChorus = /^(chorus|refrain|dwoko)/i.test(firstLine.trim());
-                return (
-                  <div
-                    key={i}
-                    className={cn(
-                      "relative pl-8",
-                      isChorus &&
-                        "rounded-xl border-l-2 border-primary/50 bg-secondary/60 py-3 pr-4",
-                    )}
+                <div className="flex items-center gap-1 rounded-full border border-[#c8b77f] bg-white/40 p-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 rounded-full text-[#34513f] hover:bg-[#eae2cc]"
+                    onClick={() => setFontSize((s) => Math.max(FONT_MIN, s - 2))}
+                    aria-label="Decrease text size"
                   >
-                    {stanzaNum && (
-                      <span className="absolute left-0 top-0 font-display text-sm font-semibold text-brand">
-                        {stanzaNum}.
-                      </span>
-                    )}
-                    <p className="whitespace-pre-line font-body tracking-[0.005em]">
-                      {rest.join("\n")}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+                    <Minus className="h-4 w-4" />
+                  </Button>
+                  <span className="w-12 text-center text-xs font-medium tabular-nums text-[#6d684f]">
+                    {fontSize}px
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 rounded-full text-[#34513f] hover:bg-[#eae2cc]"
+                    onClick={() => setFontSize((s) => Math.min(FONT_MAX, s + 2))}
+                    aria-label="Increase text size"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
 
-            <div className="mt-12 flex items-center justify-center text-brand/70">
-              <span className="h-px w-24 rounded-full bg-brand" aria-hidden />
+              <div className="mx-auto max-w-2xl">
+                <InstrumentalPlayer hymnNumber={hymn.number} />
+              </div>
+
+              <div
+                className="mx-auto mt-9 max-w-2xl space-y-8 text-[#29372d] sm:mt-12 sm:space-y-10"
+                style={{ fontSize: fontSize + "px", lineHeight: 1.9 }}
+              >
+                {stanzas.map((stanza, i) => {
+                  const lines = stanza.split("\n");
+                  const firstLine = lines[0];
+                  const numMatch = firstLine.match(/^(\d+)\.\s*(.*)/);
+                  const stanzaNum = numMatch ? numMatch[1] : null;
+                  const rest = numMatch ? [numMatch[2], ...lines.slice(1)] : lines;
+                  const isChorus = /^(chorus|refrain|dwoko)/i.test(firstLine.trim());
+
+                  return (
+                    <section
+                      key={i}
+                      className={cn(
+                        "relative rounded-xl px-5 py-1 sm:px-7",
+                        isChorus && "border-l-[3px] border-[#a78c4c] bg-[#eee6d2] py-4 shadow-sm",
+                      )}
+                    >
+                      {stanzaNum && (
+                        <span className="absolute -left-1 top-1 font-display text-sm font-semibold text-[#92783e] sm:left-0">
+                          {stanzaNum}.
+                        </span>
+                      )}
+                      <p className="whitespace-pre-line font-body tracking-[0.01em]">
+                        {rest.join("\n")}
+                      </p>
+                    </section>
+                  );
+                })}
+              </div>
+
+              <footer className="mt-14 text-center">
+                <div className="mx-auto flex items-center justify-center gap-3" aria-hidden>
+                  <span className="h-px w-16 bg-[#c4ad70]" />
+                  <span className="font-display text-lg text-[#8a7440]">✦</span>
+                  <span className="h-px w-16 bg-[#c4ad70]" />
+                </div>
+                <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#8a7440]">
+                  Sing unto the Lord
+                </p>
+              </footer>
             </div>
           </article>
 
-          <nav
-            aria-label="Hymn navigation"
-            className="mt-6 grid grid-cols-2 gap-3"
-          >
+          <nav aria-label="Hymn navigation" className="mt-6 grid grid-cols-2 gap-3">
             {prev ? (
-              <Button
-                asChild
-                variant="outline"
-                className="h-12 justify-start rounded-full bg-card/80 px-4"
-              >
-                <Link to={`/hymn/${prev.number}`}>
+              <Button asChild variant="outline" className="h-auto min-h-14 justify-start rounded-2xl border-border/70 bg-card/80 px-3 py-3 sm:px-5">
+                <Link to={"/hymn/" + prev.number}>
                   <ChevronLeft className="mr-1 h-4 w-4 shrink-0" aria-hidden />
-                  <span className="truncate text-sm">
-                    {prev.number}. {truncate(prev.title)}
+                  <span className="min-w-0 text-left">
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">Previous hymn</span>
+                    <span className="block truncate text-sm">{prev.number}. {truncate(prev.title)}</span>
                   </span>
                 </Link>
               </Button>
-            ) : (
-              <span />
-            )}
+            ) : <span />}
             {next ? (
-              <Button
-                asChild
-                variant="outline"
-                className="col-start-2 h-12 justify-end rounded-full bg-card/80 px-4"
-              >
-                <Link to={`/hymn/${next.number}`}>
-                  <span className="truncate text-sm">
-                    {next.number}. {truncate(next.title)}
+              <Button asChild variant="outline" className="h-auto min-h-14 justify-end rounded-2xl border-border/70 bg-card/80 px-3 py-3 sm:px-5">
+                <Link to={"/hymn/" + next.number}>
+                  <span className="min-w-0 text-right">
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">Next hymn</span>
+                    <span className="block truncate text-sm">{next.number}. {truncate(next.title)}</span>
                   </span>
                   <ChevronRight className="ml-1 h-4 w-4 shrink-0" aria-hidden />
                 </Link>
               </Button>
-            ) : (
-              <span />
-            )}
+            ) : <span />}
           </nav>
         </div>
       </main>
