@@ -1,16 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
-  ArrowLeft,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  Plus,
-  Play,
-  Search,
-  Trash2,
-  X,
+  ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
+  Plus, Play, Search, Trash2, X, ListMusic, CalendarDays,
 } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import CelestialBackground from "@/components/CelestialBackground";
@@ -31,13 +23,9 @@ const WorshipService = () => {
   const [index, setIndex] = useState(0);
 
   const ordered = useMemo(
-    () =>
-      (service?.hymns ?? [])
-        .map((n) => hymns.find((h) => h.number === n))
-        .filter(Boolean) as typeof hymns,
+    () => (service?.hymns ?? []).map((n) => hymns.find((h) => h.number === n)).filter(Boolean) as typeof hymns,
     [service?.hymns, hymns],
   );
-
   const results = useMemo(
     () => (query ? searchHymns(hymns, query).slice(0, 8).map((r) => r.hymn) : []),
     [hymns, query],
@@ -46,15 +34,10 @@ const WorshipService = () => {
   if (!service) {
     return (
       <>
-        <CelestialBackground />
-        <AppHeader />
+        <CelestialBackground /><AppHeader />
         <main className="container py-20 text-center">
-          <p className="text-muted-foreground">
-            {loading ? "Loading…" : "Service not found."}
-          </p>
-          <Button asChild variant="link" className="mt-4">
-            <Link to="/worship">Back to services</Link>
-          </Button>
+          <p className="text-muted-foreground">{loading ? "Loading…" : "Service not found."}</p>
+          <Button asChild variant="link" className="mt-4"><Link to="/worship">Back to services</Link></Button>
         </main>
       </>
     );
@@ -64,50 +47,29 @@ const WorshipService = () => {
     const hymn = ordered[Math.min(index, ordered.length - 1)];
     const fontSize = getFontSize();
     return (
-      <div className="fixed inset-0 z-50 flex flex-col bg-background">
-        <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
-          <span className="text-sm text-muted-foreground">
-            {index + 1} of {ordered.length}
-          </span>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-11 w-11 rounded-full"
-            onClick={() => setPresenting(false)}
-            aria-label="Exit worship mode"
-          >
-            <X className="h-5 w-5" />
-          </Button>
+      <div className="fixed inset-0 z-50 flex flex-col bg-[#183528] text-[#f8f3e6]">
+        <div className="flex items-center justify-between border-b border-[#c9b77e]/30 px-4 py-3">
+          <div><p className="text-[10px] uppercase tracking-[0.25em] text-[#d8c58d]">AIC Digital Hymnal</p><span className="text-sm text-[#e7e8dc]/80">{index + 1} of {ordered.length}</span></div>
+          <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresenting(false)} aria-label="Exit worship mode"><X className="h-5 w-5" /></Button>
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-6">
-          <div className="mx-auto max-w-2xl">
-            <h1 className="text-center font-display text-2xl font-semibold text-foreground md:text-4xl">
-              {hymn.number}. {hymn.title}
-            </h1>
-            <div
-              className="mt-8 space-y-6 whitespace-pre-line text-foreground"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.85 }}
-            >
-              {hymn.lyrics}
+        <div className="flex-1 overflow-y-auto px-5 py-6 sm:py-10">
+          <article className="relative mx-auto max-w-4xl rounded-[2rem] border border-[#c9b77e] bg-[#f8f3e6] text-[#263b30] shadow-2xl">
+            <div className="pointer-events-none absolute inset-3 rounded-[1.45rem] border border-[#c9b77e]/70" />
+            <div className="relative px-6 py-10 sm:px-12 sm:py-14">
+              <header className="text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#b69a55] bg-[#234536] font-display text-xl font-semibold text-[#f4e6b8]">{hymn.number}</div>
+                <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#8a7440]">African Inland Church · Dholuo Hymnal</p>
+                <h1 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">{hymn.title}</h1>
+                <div className="mx-auto mt-5 flex items-center justify-center gap-3"><span className="h-px w-12 bg-[#c4ad70]" /><span className="h-2 w-2 rotate-45 border border-[#a78c4c]" /><span className="h-px w-12 bg-[#c4ad70]" /></div>
+              </header>
+              <div className="mx-auto mt-8 max-w-2xl whitespace-pre-line text-center leading-[1.9]" style={{ fontSize: fontSize + "px" }}>{hymn.lyrics}</div>
+              <footer className="mt-12 text-center text-[9px] font-semibold uppercase tracking-[0.3em] text-[#8a7440]">Sing unto the Lord</footer>
             </div>
-          </div>
+          </article>
         </div>
-        <div className="grid grid-cols-2 gap-3 border-t border-border/60 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          <Button
-            variant="outline"
-            className="h-14 rounded-2xl text-base"
-            disabled={index === 0}
-            onClick={() => setIndex((i) => Math.max(0, i - 1))}
-          >
-            <ChevronLeft className="mr-1 h-5 w-5" aria-hidden /> Previous
-          </Button>
-          <Button
-            className="h-14 rounded-2xl text-base"
-            disabled={index >= ordered.length - 1}
-            onClick={() => setIndex((i) => Math.min(ordered.length - 1, i + 1))}
-          >
-            Next <ChevronRight className="ml-1 h-5 w-5" aria-hidden />
-          </Button>
+        <div className="grid grid-cols-2 gap-3 border-t border-[#c9b77e]/30 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <Button variant="outline" className="h-14 rounded-2xl border-[#c9b77e]/50 bg-white/5 text-[#f8f3e6] hover:bg-white/10" disabled={index === 0} onClick={() => setIndex((i) => Math.max(0, i - 1))}><ChevronLeft className="mr-1 h-5 w-5" /> Previous</Button>
+          <Button className="h-14 rounded-2xl bg-[#d4bd78] text-[#20382b] hover:bg-[#e2ce91]" disabled={index >= ordered.length - 1} onClick={() => setIndex((i) => Math.min(ordered.length - 1, i + 1))}>Next <ChevronRight className="ml-1 h-5 w-5" /></Button>
         </div>
       </div>
     );
@@ -115,87 +77,31 @@ const WorshipService = () => {
 
   return (
     <>
-      <CelestialBackground />
-      <AppHeader />
-      <main className="container pb-28 pt-4 md:pt-8">
-        <div className="mx-auto max-w-2xl">
-          <Link
-            to="/worship"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden /> Services
-          </Link>
-
-          <header className="mt-2">
-            <h1 className="font-display text-2xl font-semibold text-foreground md:text-4xl">
-              {service.title}
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {service.date} · {ordered.length} hymn
-              {ordered.length === 1 ? "" : "s"}
-            </p>
+      <CelestialBackground /><AppHeader />
+      <main className="container animate-fade-in pb-28 pt-5 md:pt-9">
+        <div className="mx-auto max-w-4xl">
+          <Link to="/worship" className="inline-flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All services</Link>
+          <header className="mt-3 overflow-hidden rounded-[1.75rem] border border-[#bda76c]/50 bg-[#234536] px-6 py-8 text-[#f8f3e6] shadow-soft sm:px-9">
+            <div className="flex items-center gap-3 text-[#e3cf93]"><ListMusic className="h-5 w-5" /><span className="text-[10px] font-semibold uppercase tracking-[0.3em]">Order of worship</span></div>
+            <h1 className="mt-3 font-display text-2xl font-semibold sm:text-4xl">{service.title}</h1>
+            <p className="mt-2 flex items-center gap-2 text-sm text-[#e7e8dc]/80"><CalendarDays className="h-4 w-4" />{service.date} <span className="mx-1 text-[#c9b77e]">·</span>{ordered.length} hymn{ordered.length === 1 ? "" : "s"}</p>
+            <Button className="mt-5 h-12 rounded-full bg-[#d4bd78] px-6 font-semibold text-[#20382b] hover:bg-[#e2ce91]" disabled={ordered.length === 0} onClick={() => { setIndex(0); setPresenting(true); }}><Play className="mr-2 h-4 w-4" /> Start worship</Button>
           </header>
 
-          <Button
-            className="mt-4 h-14 w-full rounded-2xl text-base"
-            disabled={ordered.length === 0}
-            onClick={() => {
-              setIndex(0);
-              setPresenting(true);
-            }}
-          >
-            <Play className="mr-2 h-5 w-5" aria-hidden /> Start worship
-          </Button>
-
-          <section className="mt-8">
-            <h2 className="font-display text-lg text-foreground">Order of hymns</h2>
+          <section className="mt-8 rounded-[1.75rem] border border-[#c9b77e]/50 bg-[#f8f3e6] p-5 text-[#263b30] shadow-soft sm:p-7">
+            <div className="flex items-center justify-between gap-3"><div><h2 className="font-display text-xl font-semibold">Order of hymns</h2><p className="mt-1 text-xs text-[#737765]">Arrange the sequence for your gathering.</p></div><span className="rounded-full bg-[#eae2cc] px-3 py-1 text-xs font-semibold text-[#52634f]">{ordered.length} selected</span></div>
             {ordered.length === 0 ? (
-              <p className="mt-3 rounded-2xl border border-dashed border-border bg-card/60 px-5 py-8 text-center text-sm text-muted-foreground">
-                No hymns yet — search below to add them.
-              </p>
+              <p className="mt-5 rounded-2xl border border-dashed border-[#c9b77e] px-5 py-8 text-center text-sm text-[#737765]">No hymns added yet. Search the hymnal below to begin.</p>
             ) : (
-              <ol className="mt-3 space-y-2">
+              <ol className="mt-5 space-y-2">
                 {ordered.map((h, i) => (
-                  <li
-                    key={h.number}
-                    className="flex items-center gap-3 rounded-2xl border border-border/70 bg-surface p-3 shadow-soft"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand font-display text-sm font-semibold text-primary-foreground">
-                      {h.number}
-                    </span>
-                    <Link
-                      to={`/hymn/${h.number}`}
-                      className="min-w-0 flex-1 truncate text-sm font-medium text-foreground hover:text-brand"
-                    >
-                      {h.title}
-                    </Link>
+                  <li key={h.number} className="flex items-center gap-2 rounded-xl border border-[#dfd4b8] bg-white/55 p-2 sm:gap-3 sm:p-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#234536] font-display text-sm font-semibold text-[#f3e6bd]">{h.number}</span>
+                    <Link to={`/hymn/${h.number}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-[#2d4134] hover:text-[#8a7440]">{h.title}</Link>
                     <div className="flex shrink-0 items-center">
-                      <button
-                        type="button"
-                        aria-label={`Move ${h.title} up`}
-                        disabled={i === 0}
-                        onClick={() => move(i, i - 1)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground disabled:opacity-30"
-                      >
-                        <ChevronUp className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={`Move ${h.title} down`}
-                        disabled={i === ordered.length - 1}
-                        onClick={() => move(i, i + 1)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground disabled:opacity-30"
-                      >
-                        <ChevronDown className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={`Remove ${h.title}`}
-                        onClick={() => removeHymn(h.number)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-destructive"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <button type="button" aria-label={`Move ${h.title} up`} disabled={i === 0} onClick={() => move(i, i - 1)} className="flex h-9 w-9 items-center justify-center rounded-full text-[#66705f] hover:bg-[#eae2cc] disabled:opacity-30"><ChevronUp className="h-4 w-4" /></button>
+                      <button type="button" aria-label={`Move ${h.title} down`} disabled={i === ordered.length - 1} onClick={() => move(i, i + 1)} className="flex h-9 w-9 items-center justify-center rounded-full text-[#66705f] hover:bg-[#eae2cc] disabled:opacity-30"><ChevronDown className="h-4 w-4" /></button>
+                      <button type="button" aria-label={`Remove ${h.title}`} onClick={() => removeHymn(h.number)} className="flex h-9 w-9 items-center justify-center rounded-full text-[#8a7770] hover:bg-[#f1dfd9] hover:text-[#9c3d3d]"><Trash2 className="h-4 w-4" /></button>
                     </div>
                   </li>
                 ))}
@@ -204,51 +110,18 @@ const WorshipService = () => {
           </section>
 
           <section className="mt-8">
-            <h2 className="font-display text-lg text-foreground">Add hymns</h2>
+            <h2 className="font-display text-xl font-semibold text-foreground">Add hymns</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Search by hymn number, title or lyrics.</p>
             <div className="relative mt-3">
-              <Search
-                aria-hidden
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <label htmlFor="worship-search" className="sr-only">
-                Search hymns to add
-              </label>
-              <Input
-                id="worship-search"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by number, title, or lyrics…"
-                className="h-12 rounded-full border-border/70 bg-card/90 pl-11 pr-5 text-base shadow-soft"
-              />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <label htmlFor="worship-search" className="sr-only">Search hymns to add</label>
+              <Input id="worship-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search the hymnal…" className="h-12 rounded-full border-border/70 bg-card/90 pl-11 pr-5 text-base shadow-soft" />
             </div>
             {results.length > 0 && (
               <ul className="mt-3 space-y-2">
                 {results.map((h) => {
                   const added = service.hymns.includes(h.number);
-                  return (
-                    <li
-                      key={h.number}
-                      className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card/80 p-3"
-                    >
-                      <span className="w-10 shrink-0 text-center font-display text-sm font-semibold text-brand">
-                        {h.number}
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-sm text-foreground">
-                        {h.title}
-                      </span>
-                      <Button
-                        size="sm"
-                        variant={added ? "secondary" : "default"}
-                        className={cn("h-10 shrink-0 rounded-full px-4")}
-                        disabled={added}
-                        onClick={() => addHymn(h.number)}
-                      >
-                        <Plus className="mr-1 h-4 w-4" aria-hidden />
-                        {added ? "Added" : "Add"}
-                      </Button>
-                    </li>
-                  );
+                  return <li key={h.number} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card/80 p-3"><span className="w-10 shrink-0 text-center font-display text-sm font-semibold text-brand">{h.number}</span><span className="min-w-0 flex-1 truncate text-sm text-foreground">{h.title}</span><Button size="sm" variant={added ? "secondary" : "default"} className={cn("h-10 shrink-0 rounded-full px-4")} disabled={added} onClick={() => addHymn(h.number)}><Plus className="mr-1 h-4 w-4" />{added ? "Added" : "Add"}</Button></li>;
                 })}
               </ul>
             )}
