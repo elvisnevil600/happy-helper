@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
@@ -24,6 +24,27 @@ const WorshipService = () => {
   const [presentationFontSize, setPresentationFontSize] = useState(getFontSize);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const presentationRef = useRef<HTMLDivElement>(null);
+
+  const ordered = useMemo(
+    () => (service?.hymns ?? []).map((n) => hymns.find((h) => h.number === n)).filter(Boolean) as typeof hymns,
+    [service?.hymns, hymns],
+  );
+  const results = useMemo(
+    () => (query ? searchHymns(hymns, query).slice(0, 8).map((r) => r.hymn) : []),
+    [hymns, query],
+  );
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await presentationRef.current?.requestFullscreen();
+      }
+    } catch {
+      // Fullscreen may be unavailable in some browsers or embedded contexts.
+    }
+  }, []);
 
   useEffect(() => {
     if (!presenting) return;
@@ -62,25 +83,13 @@ const WorshipService = () => {
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [presenting, ordered.length]);
+  }, [presenting, ordered.length, toggleFullscreen]);
 
   useEffect(() => {
     const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", onFullscreenChange);
     return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
   }, []);
-
-  const toggleFullscreen = async () => {
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else {
-        await presentationRef.current?.requestFullscreen();
-      }
-    } catch {
-      // Fullscreen may be unavailable in some browsers or embedded contexts.
-    }
-  };
 
   const closePresentation = async () => {
     try {
@@ -90,15 +99,6 @@ const WorshipService = () => {
     }
     setPresenting(false);
   };
-
-  const ordered = useMemo(
-    () => (service?.hymns ?? []).map((n) => hymns.find((h) => h.number === n)).filter(Boolean) as typeof hymns,
-    [service?.hymns, hymns],
-  );
-  const results = useMemo(
-    () => (query ? searchHymns(hymns, query).slice(0, 8).map((r) => r.hymn) : []),
-    [hymns, query],
-  );
 
   if (!service) {
     return (
