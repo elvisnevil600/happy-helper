@@ -1,14 +1,15 @@
 /**
  * Wende Nyasaye voluntary support settings.
  *
- * Keep payments disabled until the receiving organisation/account is
- * authorised and the M-Pesa details have been verified.
- * These values can be changed later without redesigning the Support page.
+ * Update the recipient details here when an authorised AIC payment
+ * destination is ready. This is manual Send Money guidance, not an
+ * automated or verified payment integration.
  */
 export const supportSettings = {
-  enabled: false,
+  enabled: true,
   provider: "mpesa" as const,
   recipientName: "",
+  phoneNumber: "0768357623",
   paybill: "",
   tillNumber: "",
   accountReference: "WENDE NYASAYE",
