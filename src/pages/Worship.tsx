@@ -40,10 +40,10 @@ const Worship = () => {
           <div className="mx-auto mt-6 flex items-center justify-center gap-3 text-xs text-[#e3cf93]"><span className="h-px w-9 bg-[#c9b77e]" /> ✦ <span className="h-px w-9 bg-[#c9b77e]" /></div>
         </header>
 
-        <section className="mx-auto mt-8 max-w-2xl rounded-[1.75rem] border border-[#c9b77e]/55 bg-[#f8f3e6] p-5 text-[#263b30] shadow-soft sm:p-7">
+        <section aria-labelledby="create-service-heading" className="mx-auto mt-8 max-w-2xl rounded-[1.75rem] border border-[#c9b77e]/60 bg-[#f8f3e6] p-5 text-[#263b30] shadow-[0_18px_45px_-30px_rgba(35,69,54,0.55)] sm:p-7">
           <div className="mb-5 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#234536] text-[#f3e6bd]"><Plus className="h-5 w-5" /></span>
-            <div><h2 className="font-display text-xl font-semibold">Create a service</h2><p className="text-xs text-[#737765]">Start a new order of worship.</p></div>
+            <div><h2 id="create-service-heading" className="font-display text-xl font-semibold">Create a service</h2><p className="text-xs text-[#737765]">Start a new order of worship.</p></div>
           </div>
           <form onSubmit={onCreate} className="space-y-3">
             <div>
@@ -62,7 +62,7 @@ const Worship = () => {
           </form>
         </section>
 
-        <section className="mx-auto mt-9 max-w-4xl">
+        <section aria-label="Saved worship services" className="mx-auto mt-10 max-w-4xl">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-xl font-semibold text-foreground">Your services</h2>
             <span className="rounded-full border border-[#bda76c]/40 bg-card/70 px-3 py-1 text-xs text-muted-foreground">{services.length} saved</span>
@@ -77,7 +77,7 @@ const Worship = () => {
             <ul className="grid gap-3 md:grid-cols-2">
               {services.map((s) => (
                 <li key={s.id} className="relative">
-                  <Link to={`/worship/${s.id}`} className="group flex min-h-28 items-center gap-4 rounded-2xl border border-[#c9b77e]/40 bg-card/80 p-4 pr-16 shadow-soft transition-all hover:-translate-y-0.5 hover:border-[#bda76c] hover:shadow-elevated">
+                  <Link to={`/worship/${s.id}`} className="group flex min-h-28 items-center gap-4 rounded-2xl border border-[#c9b77e]/45 bg-[#f8f3e6]/90 p-4 pr-16 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#bda76c] hover:shadow-[0_16px_35px_-25px_rgba(35,69,54,0.65)]">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#234536] text-[#f3e6bd]"><ListMusic className="h-5 w-5" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-display text-base font-semibold text-foreground group-hover:text-brand">{s.title}</span>
