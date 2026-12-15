@@ -91,15 +91,15 @@ const ChurchDashboard = () => {
               </section>
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 {[
-                  { title: "Hymn collections", description: "Organise hymns for your church services.", Icon: BookOpen },
-                  { title: "Church members", description: "Manage access and administrator roles.", Icon: Users },
-                  { title: "Access and security", description: "Church data is separated by secure permissions.", Icon: ShieldCheck },
+                  { title: "Hymn collections", description: "Organise hymns for your church services.", Icon: BookOpen, href: "/church/collections" },
+                  { title: "Church members", description: "Manage access and administrator roles.", Icon: Users, href: "" },
+                  { title: "Access and security", description: "Church data is separated by secure permissions.", Icon: ShieldCheck, href: "" },
                 ].map(({ title, description, Icon }) => (
                   <article key={title} className="rounded-2xl border border-border bg-card/75 p-5">
                     <Icon className="h-6 w-6 text-brand" />
                     <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-                    <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-brand">Coming next</span>
+                    {href ? <Link to={href} className="mt-4 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-brand hover:underline">Open collections →</Link> : <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Coming next</span>}
                   </article>
                 ))}
               </div>
