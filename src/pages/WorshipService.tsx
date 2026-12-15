@@ -53,7 +53,7 @@ const WorshipService = () => {
           <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresenting(false)} aria-label="Exit worship mode"><X className="h-5 w-5" /></Button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:py-10">
-          <article className="relative mx-auto max-w-4xl rounded-[2rem] border border-[#c9b77e] bg-[#f8f3e6] text-[#263b30] shadow-2xl">
+          <article key={hymn.number} className="worship-slide relative mx-auto max-w-4xl rounded-[2rem] border border-[#c9b77e] bg-[#f8f3e6] text-[#263b30] shadow-2xl">
             <div className="pointer-events-none absolute inset-3 rounded-[1.45rem] border border-[#c9b77e]/70" />
             <div className="relative px-6 py-10 sm:px-12 sm:py-14">
               <header className="text-center">
