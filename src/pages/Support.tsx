@@ -9,9 +9,16 @@ const amounts = supportSettings.presetAmounts;
 
 const Support = () => {
   const [amount, setAmount] = useState("100");
+  const [copied, setCopied] = useState(false);
 
   const parsedAmount = Number(amount);
   const validAmount = Number.isInteger(parsedAmount) && parsedAmount >= supportSettings.minimumAmount && parsedAmount <= supportSettings.maximumAmount;
+
+  const copyNumber = async () => {
+    if (!supportSettings.phoneNumber) return;
+    await navigator.clipboard.writeText(supportSettings.phoneNumber);
+    setCopied(true);
+  };
 
   return (
     <>
@@ -61,29 +68,38 @@ const Support = () => {
               placeholder="Enter amount"
             />
             {!validAmount && amount.length > 0 && (
-              <p className="mt-2 text-xs text-destructive">Enter a whole amount between KES 10 and KES 150,000.</p>
+              <p className="mt-2 text-xs text-destructive">Enter a whole amount between KES {supportSettings.minimumAmount} and KES {supportSettings.maximumAmount.toLocaleString()}.</p>
             )}
           </div>
 
           <div className="mt-6 rounded-2xl border border-border bg-background/70 p-4">
             <div className="flex items-start gap-3">
               <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
-              <div>
-                <p className="text-sm font-semibold text-foreground">M-Pesa support</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-foreground">Send voluntary support via M-Pesa</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  M-Pesa contributions are being prepared. Payments are not enabled yet, and no money will be requested or collected on this page.
+                  On your phone, open M-Pesa, choose Send Money, enter the recipient number below, and enter your chosen amount.
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <p className="text-lg font-semibold tracking-wide text-foreground">{supportSettings.phoneNumber}</p>
+                  <Button type="button" variant="outline" size="sm" onClick={copyNumber}>
+                    {copied ? "Number copied" : "Copy number"}
+                  </Button>
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Amount selected: {validAmount ? `KES ${parsedAmount.toLocaleString()}` : "Please enter a valid amount"}.
                 </p>
               </div>
             </div>
           </div>
 
-          <Button className="mt-6 h-12 w-full" disabled={!validAmount}>
-            {supportSettings.enabled ? "Continue to M-Pesa" : "Contributions coming soon"}
-          </Button>
+          <div className="mt-4 rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
+            This is a manual M-Pesa Send Money process. The website does not initiate, receive, or verify payments automatically. Always confirm the recipient name shown by M-Pesa before entering your PIN.
+          </div>
 
           <div className="mt-6 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-muted-foreground">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            <span>Supporting is optional. The hymns remain freely accessible. Payment details will only be added after the receiving organisation has authorised them.</span>
+            <span>Supporting is optional. The hymns remain freely accessible. The receiving account should remain under the oversight of the authorised AIC representative or guardian.</span>
           </div>
         </section>
       </main>
