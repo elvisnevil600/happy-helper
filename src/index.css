@@ -124,6 +124,12 @@
       background-color 220ms ease;
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    article.group > a:hover {
+      transform: translateY(-3px);
+    }
+  }
+
   article.group > a:active {
     transform: scale(0.985);
   }
