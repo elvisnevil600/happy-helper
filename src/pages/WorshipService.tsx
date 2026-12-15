@@ -95,7 +95,7 @@ const WorshipService = () => {
             ) : (
               <ol className="mt-5 space-y-2">
                 {ordered.map((h, i) => (
-                  <li key={h.number} className="flex items-center gap-2 rounded-xl border border-[#dfd4b8] bg-white/55 p-2 sm:gap-3 sm:p-3">
+                  <li key={h.number} className="worship-list-item flex items-center gap-2 rounded-xl border border-[#dfd4b8] bg-white/55 p-2 sm:gap-3 sm:p-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#234536] font-display text-sm font-semibold text-[#f3e6bd]">{h.number}</span>
                     <Link to={`/hymn/${h.number}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-[#2d4134] hover:text-[#8a7440]">{h.title}</Link>
                     <div className="flex shrink-0 items-center">
