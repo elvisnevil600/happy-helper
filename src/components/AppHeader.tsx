@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, CalendarDays, Heart, History } from "lucide-react";
+import { BookOpen, CalendarDays, Heart, HeartHandshake, History } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,7 @@ const items = [
   { to: "/favorites", label: "Favourites", Icon: Heart },
   { to: "/recent", label: "Recent", Icon: History },
   { to: "/worship", label: "Worship", Icon: CalendarDays },
+  { to: "/support", label: "Support", Icon: HeartHandshake },
 ];
 
 const AppHeader = () => {
