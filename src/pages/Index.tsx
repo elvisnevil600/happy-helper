@@ -169,108 +169,74 @@ const Index = () => {
     <>
       <CelestialBackground />
       <AppHeader />
-      <main className="container pb-28 pt-8 md:pt-12">
-        <section className="mx-auto max-w-2xl text-center animate-fade-in">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-brand">
-            Sing · Worship · Grow
-          </p>
-          <h1 className="mt-3 font-display text-[1.9rem] font-semibold leading-tight text-foreground md:text-5xl rule">
-            Luo Hymnal
-          </h1>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">
-            Digital Luo Christian hymns — {hymns.length || 267} hymns to browse,
-            search and treasure.
-          </p>
-          <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground/80">
-            A Ministry of the African Inland Church (AIC)
-          </p>
-          <div className="mt-6 flex justify-center">
-            <Button type="button" variant="outline" onClick={() => setOpeningPage(0)}>
-              <BookOpen className="mr-2 h-4 w-4" aria-hidden />
-              Reopen book cover
-            </Button>
-          </div>
-        </section>
-
-
-        <div className="sticky top-16 z-30 -mx-6 mt-6 bg-background/85 px-6 py-3 backdrop-blur-md md:static md:mx-0 md:mt-8 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
-          <div className="relative mx-auto max-w-2xl">
-            <Search
-              aria-hidden
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            />
-            <label htmlFor="hymn-search" className="sr-only">
-              Search hymns
-            </label>
-            <Input
-              id="hymn-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by number, title, or lyrics…"
-              className="h-12 rounded-full border-border/70 bg-card/90 pl-11 pr-12 text-base shadow-soft focus-visible:ring-primary/40"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <section className="mt-6 md:mt-10">
-          {loading && (
-            <div
-              aria-live="polite"
-              className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"
-            >
-              <span className="sr-only">Loading hymns…</span>
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-[104px] animate-pulse rounded-2xl border border-border/50 bg-card/60"
-                />
-              ))}
-            </div>
-          )}
-          {error && (
-            <p className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center text-destructive">
-              {error}
+      <main className="container pb-28 pt-6 md:pt-10">
+        <section className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border/70 bg-[linear-gradient(120deg,hsl(222_47%_13%)_0%,hsl(222_47%_18%)_58%,hsl(350_55%_23%)_100%)] px-6 py-10 shadow-elevated sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/10" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-52 w-52 rounded-full border border-white/10" />
+          <div className="relative max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">
+              <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+              African Inland Church · Digital Hymnal
             </p>
-          )}
-          {!loading && !error && (
-            <>
-              <p
-                aria-live="polite"
-                className="mb-4 text-sm text-muted-foreground"
-              >
-                {filtered.length} hymn{filtered.length === 1 ? "" : "s"}
-                {query && ` matching “${query}”`}
-              </p>
-              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-                {filtered.map((h) => (
-                  <HymnCard key={h.number} hymn={h} />
-                ))}
-              </div>
-              {filtered.length === 0 && (
-                <div className="mx-auto max-w-md rounded-3xl border border-dashed border-border bg-card/60 px-6 py-14 text-center">
-                  <Search className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden />
-                  <h2 className="mt-4 font-display text-lg text-foreground">
-                    No hymns found
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Try a different word, or search by hymn number.
-                  </p>
-                </div>
-              )}
-            </>
-          )}
+            <h1 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Let every song bring us closer to God.
+            </h1>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
+              Explore the Dholuo hymnal in one simple place. Find a hymn, keep your favourites, and prepare songs for worship.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link to="/hymn/1" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900">
+                Explore hymns <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link to="/worship" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <BookOpen className="h-4 w-4" aria-hidden /> Prepare worship
+              </Link>
+              <button type="button" onClick={() => setOpeningPage(0)} className="inline-flex min-h-12 items-center justify-center rounded-full px-4 text-sm font-medium text-white/70 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                Reopen book introduction
+              </button>
+            </div>
+          </div>
+          <div className="relative mt-10 grid max-w-2xl grid-cols-3 gap-3 border-t border-white/15 pt-6 sm:mt-12 sm:gap-8">
+            <div><p className="font-display text-2xl font-semibold text-white sm:text-3xl">{hymns.length || 267}</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Hymns</p></div>
+            <div><p className="font-display text-2xl font-semibold text-white sm:text-3xl">15</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Sections</p></div>
+            <div><p className="font-display text-2xl font-semibold text-white sm:text-3xl">Dholuo</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Language</p></div>
+          </div>
         </section>
+
+        <section aria-labelledby="hymn-search-title" className="mx-auto mt-10 max-w-4xl">
+          <div className="mb-4 text-center">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">Find a song</p>
+            <h2 id="hymn-search-title" className="mt-2 font-display text-2xl font-semibold text-foreground sm:text-3xl">What would you like to sing?</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Search by hymn number, title, or a line from the lyrics.</p>
+          </div>
+          <div className="sticky top-16 z-30 -mx-6 bg-background/90 px-6 py-3 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+            <div className="relative mx-auto max-w-2xl">
+              <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <label htmlFor="hymn-search" className="sr-only">Search hymns</label>
+              <Input id="hymn-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Try a hymn number, title, or lyric…" className="h-14 rounded-2xl border-border/70 bg-card/95 pl-11 pr-12 text-base shadow-soft focus-visible:ring-primary/40" />
+              {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"><X className="h-4 w-4" /></button>}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="collection-title" className="mt-9 md:mt-12">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">The collection</p><h2 id="collection-title" className="mt-1 font-display text-2xl font-semibold text-foreground sm:text-3xl">Browse the hymns</h2></div>
+            <p aria-live="polite" className="text-sm text-muted-foreground">{filtered.length} hymn{filtered.length === 1 ? "" : "s"}{query && ` for “${query}”`}</p>
+          </div>
+          {loading && <div aria-live="polite" className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"><span className="sr-only">Loading hymns…</span>{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-[104px] animate-pulse rounded-2xl border border-border/50 bg-card/60" />)}</div>}
+          {error && <p className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center text-destructive">{error}</p>}
+          {!loading && !error && <>
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">{filtered.map((h) => <HymnCard key={h.number} hymn={h} />)}</div>
+            {filtered.length === 0 && <div className="mx-auto max-w-md rounded-3xl border border-dashed border-border bg-card/60 px-6 py-14 text-center"><Search className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden /><h2 className="mt-4 font-display text-lg text-foreground">No hymns found</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Try a different word, or search by hymn number.</p><button type="button" onClick={() => setQuery("")} className="mt-5 text-sm font-semibold text-brand hover:underline">Clear search</button></div>}
+          </>}
+        </section>
+
+        <footer className="mt-16 border-t border-border/70 py-7 text-center">
+          <p className="font-display text-base font-semibold text-foreground">Luo Hymnal</p>
+          <p className="mt-1 text-xs text-muted-foreground">A digital resource for worship within the African Inland Church.</p>
+          <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">Sing · Worship · Grow</p>
+        </footer>
       </main>
     </>
   );
