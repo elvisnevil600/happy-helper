@@ -64,101 +64,120 @@ const Index = () => {
 
   if (openingPage !== null) {
     return (
-      <main className="min-h-[100svh] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-stone-100 via-stone-200 to-stone-300 px-4 py-5 sm:px-6 sm:py-8">
-        <div className="mx-auto flex max-w-[42rem] flex-col items-center">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-stone-600">AIC Digital Hymnal</p>
+      <main className="relative min-h-[100svh] overflow-hidden bg-[#101b19] px-4 py-6 sm:px-6 sm:py-9">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle at 15% 15%, rgba(196,155,92,.18), transparent 30%), radial-gradient(circle at 85% 80%, rgba(35,115,85,.22), transparent 35%)" }} />
+        <div className="relative mx-auto flex max-w-[48rem] flex-col items-center">
+          <div className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#d8c49d]">
+            <span className="h-px w-8 bg-[#a98b5b]" /> African Inland Church <span className="h-px w-8 bg-[#a98b5b]" />
+          </div>
 
           {openingPage === 0 && (
-            <section className="flex w-full max-w-[26rem] items-center justify-center">
-              <div
-                role="img"
-                aria-label="Dholuo Hymns — Kitap Wend Nyasaye, Molos Manyien"
-                className="relative flex aspect-[2/3] w-full max-w-[26rem] flex-col overflow-hidden bg-[#4bb77d] px-7 py-8 text-[#00532f] shadow-[0_18px_50px_rgba(20,55,35,0.28)] sm:px-10 sm:py-10"
-              >
-                <p className="text-right font-sans text-[clamp(0.65rem,2vw,0.9rem)] font-bold leading-tight tracking-wide">DHOLUO<br />HYMNS</p>
-                <div className="mt-8 flex flex-1 items-center">
-                  <svg viewBox="0 0 150 300" className="h-[48%] w-[35%] shrink-0" fill="none" aria-hidden="true">
-                    <path d="M12 292V110C12 47 38 10 75 10s63 37 63 100v182" stroke="currentColor" strokeWidth="15" />
-                    <path d="M34 292V115C34 61 49 28 75 10" stroke="currentColor" strokeWidth="10" />
-                    <path d="M56 292V120C56 70 64 35 82 15" stroke="currentColor" strokeWidth="8" />
-                  </svg>
-                  <div className="min-w-0 flex-1 text-right font-serif font-bold leading-[1.08] tracking-wide">
-                    <p className="text-[clamp(2rem,7vw,3.3rem)]">KITAP</p>
-                    <p className="mt-2 text-[clamp(2rem,7vw,3.3rem)]">WEND</p>
-                    <p className="mt-2 text-[clamp(1.7rem,6vw,2.9rem)]">NYASAYE</p>
-                  </div>
+            <section className="w-full max-w-[27rem]">
+              <div role="img" aria-label="Dholuo Hymns — Kitap Wend Nyasaye, Molos Manyien" className="relative flex aspect-[2/3] w-full flex-col overflow-hidden border border-[#c6a66d]/70 bg-[linear-gradient(145deg,#173c32_0%,#0c2925_58%,#10201e_100%)] px-7 py-8 text-[#ead9b5] shadow-[0_28px_80px_rgba(0,0,0,.5)] sm:px-10 sm:py-10">
+                <div aria-hidden="true" className="absolute inset-3 border border-[#c6a66d]/35" />
+                <div aria-hidden="true" className="absolute -right-20 top-20 h-64 w-64 rounded-full border border-[#d6bd8d]/15" />
+                <div aria-hidden="true" className="absolute -right-12 top-28 h-48 w-48 rounded-full border border-[#d6bd8d]/15" />
+                <div className="relative flex items-center justify-between border-b border-[#d6bd8d]/30 pb-4">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.25em]">African Inland Church</span>
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-[#d6bd8d]/75">Hymnal</span>
                 </div>
-                <p className="mt-5 text-center font-serif text-[clamp(1.25rem,4.5vw,2.1rem)] font-bold tracking-wide">MOLOS MANYIEN</p>
+                <div className="relative flex flex-1 flex-col items-center justify-center text-center">
+                  <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-full border border-[#d6bd8d]/50 bg-[#d6bd8d]/5">
+                    <svg viewBox="0 0 100 100" className="h-14 w-14" fill="none" aria-hidden="true">
+                      <path d="M50 13v74M27 37h46" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                      <path d="M18 87h64" stroke="currentColor" strokeWidth="1.5" opacity=".6" />
+                    </svg>
+                  </div>
+                  <p className="font-serif text-[clamp(2.1rem,8vw,3.5rem)] font-bold leading-[1.1] tracking-[0.08em]">KITAP</p>
+                  <p className="mt-2 font-serif text-[clamp(2.1rem,8vw,3.5rem)] font-bold leading-[1.1] tracking-[0.08em]">WEND</p>
+                  <p className="mt-2 font-serif text-[clamp(1.8rem,7vw,3rem)] font-bold leading-[1.1] tracking-[0.08em]">NYASAYE</p>
+                  <span className="mt-7 h-px w-20 bg-[#c6a66d]" />
+                  <p className="mt-5 font-serif text-[clamp(1rem,4vw,1.45rem)] tracking-[0.2em]">MOLOS MANYIEN</p>
+                </div>
+                <div className="relative flex items-center justify-between border-t border-[#d6bd8d]/30 pt-4 text-[9px] uppercase tracking-[0.2em] text-[#d6bd8d]/75">
+                  <span>Worship in song</span><span>Est. · AIC</span>
+                </div>
               </div>
             </section>
           )}
 
           {openingPage === 1 && (
-            <section className={paper + " items-center justify-between text-center"}>
-              <div className="mt-8 flex flex-1 flex-col items-center justify-center">
-                <BookOpen className="mb-10 h-16 w-16 stroke-[1.1] text-stone-800" aria-hidden />
-                <h1 className="font-serif text-3xl font-bold leading-tight tracking-wide sm:text-4xl">DHOLUO HYMNS</h1>
-                <p className="mt-6 font-serif text-xl tracking-wide">KITAP WEND NYASAYE</p>
-                <p className="mt-2 font-serif text-sm tracking-[0.22em]">MOLOS MANYIEN</p>
+            <section className={paper + " items-center justify-between text-center border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-[#c6b58f]/60" />
+              <div className="relative mt-8 flex flex-1 flex-col items-center justify-center">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#8a7550]">A collection of sacred songs</p>
+                <div className="my-9 flex h-20 w-20 items-center justify-center rounded-full border border-[#b49a68] text-[#345b4b]">
+                  <BookOpen className="h-10 w-10 stroke-[1.2]" aria-hidden />
+                </div>
+                <h1 className="font-serif text-3xl font-bold leading-tight tracking-[0.12em] text-[#203d32] sm:text-4xl">DHOLUO HYMNS</h1>
+                <span className="my-6 h-px w-16 bg-[#b49a68]" />
+                <p className="font-serif text-xl tracking-[0.16em] text-[#4d5c4d]">KITAP WEND NYASAYE</p>
+                <p className="mt-3 font-serif text-xs tracking-[0.28em] text-[#8a7550]">MOLOS MANYIEN</p>
               </div>
-              <p className="mb-4 font-serif text-xs tracking-[0.18em] text-stone-500">AFRICAN INLAND CHURCH</p>
+              <div className="relative mb-5">
+                <p className="font-serif text-xs font-semibold tracking-[0.2em] text-[#4d5c4d]">AFRICAN INLAND CHURCH</p>
+                <p className="mt-2 text-[9px] uppercase tracking-[0.22em] text-[#9b8968]">Faith · Fellowship · Worship</p>
+              </div>
             </section>
           )}
 
           {openingPage === 2 && (
-            <section className={paper}>
-              <header className="mb-6 text-center">
-                <p className="font-serif text-[10px] uppercase tracking-[0.2em] text-stone-500">Kitap Wend Nyasaye · Molos Manyien</p>
-                <h1 className="mt-3 font-serif text-2xl font-bold">Weche Mantie e Buk</h1>
+            <section className={paper + " border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
+              <header className="relative mb-5 border-b border-[#d8cdb5] pb-5 text-center">
+                <p className="font-sans text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8a7550]">Kitap Wend Nyasaye · Molos Manyien</p>
+                <h1 className="mt-3 font-serif text-2xl font-bold text-[#203d32]">Weche Mantie e Buk</h1>
+                <p className="mt-1 font-serif text-xs italic text-[#8a7550]">Contents</p>
               </header>
-              <div className="flex-1">
-                {hymnSections.map((section) => {
+              <div className="relative flex-1 columns-1 gap-x-8 sm:columns-2">
+                {hymnSections.map((section, index) => {
                   const firstHymn = hymns.find((h) => h.number === section.start);
                   return (
-                    <Link key={section.title} to={"/hymn/" + section.start} onClick={() => { try { window.sessionStorage.setItem(ENTRY_SESSION_KEY, "true"); } catch { /* storage unavailable */ } }} className="flex min-h-9 items-center justify-between gap-3 border-b border-stone-200 py-2 font-serif text-[13px] transition-colors hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800">
-                      <span className="min-w-0">
-                        <span className="block font-semibold">{section.title}</span>
-                        <span className="block truncate text-[10px] text-stone-500">{firstHymn ? firstHymn.title : "Wende " + section.start}</span>
+                    <Link key={section.title} to={"/hymn/" + section.start} onClick={() => { try { window.sessionStorage.setItem(ENTRY_SESSION_KEY, "true"); } catch { /* storage unavailable */ } }} className="mb-1 flex min-h-9 break-inside-avoid items-center justify-between gap-3 border-b border-[#e5ddcd] py-2 font-serif text-[12px] text-[#293b31] transition-colors hover:bg-[#f1eadb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="w-5 shrink-0 text-[9px] tabular-nums text-[#a18a61]">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="min-w-0"><span className="block font-semibold">{section.title}</span><span className="block truncate text-[9px] text-[#8a806d]">{firstHymn ? firstHymn.title : "Wende " + section.start}</span></span>
                       </span>
-                      <span className="shrink-0 tabular-nums text-stone-600">{section.start === section.end ? section.start : section.start + "–" + section.end}</span>
+                      <span className="shrink-0 text-[10px] tabular-nums text-[#8a7550]">{section.start === section.end ? section.start : section.start + "–" + section.end}</span>
                     </Link>
                   );
                 })}
               </div>
-              <p className="mt-5 text-center font-serif text-[10px] text-stone-500">267 Wende</p>
+              <p className="relative mt-5 border-t border-[#d8cdb5] pt-4 text-center font-serif text-[10px] tracking-[0.16em] text-[#8a7550]">267 WENDE · DHOLUO HYMNS</p>
             </section>
           )}
 
           {openingPage === 3 && (
-            <section className={paper + " gap-5"}>
-              <header className="text-center">
-                <h1 className="font-serif text-xl font-bold">Ayie mar Joote</h1>
-                <p className="mt-1 font-serif text-xs italic text-stone-500">Apostles’ Creed</p>
+            <section className={paper + " gap-5 border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
+              <header className="relative border-b border-[#d8cdb5] pb-4 text-center">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8a7550]">AIC · Devotional readings</p>
+                <h1 className="mt-3 font-serif text-2xl font-bold text-[#203d32]">Ayie mar Joote</h1>
+                <p className="mt-1 font-serif text-xs italic text-[#8a7550]">Apostles’ Creed</p>
               </header>
-              <p className="font-serif text-[13px] leading-[1.8]">Ayie kuom Nyasaye Wuonwa, manyalo gik moko duto. Jacheuech polo gi piny, kendo kuom Yesu Kristo Wuode ma Miderma, Ruodhwa, ka min nomako ich gi teko mar Roho Maler, nyako Mariam ema nonyuole, ne oneno masira kuom Pontio Pilato, nogure, notho, noike, nolor kuom joma otho, chieng’ mar adek, nochier, noa kuom joma otho, noidho epolo, mober ebar korachwieh mar Nyasaye Wuonwa manyalo gik moko duto, chieng’ noa kuno nobi mondo ong’ad bura kuom joma ngima gi joma otho, Ayie kuom Roho Maler, kanisa maler mar piny ngima, lalruok mar jomaler, werruok mar rieho, chier mar ringruok, kendo ngima mar higni gi higni. Amen.</p>
-              <div className="border-t border-stone-200 pt-4 text-center">
-                <h2 className="font-serif text-lg font-bold">Lamo mar Ruoth</h2>
-                <p className="mt-1 font-serif text-xs italic text-stone-500">Lord’s Prayer</p>
+              <p className="relative font-serif text-[12px] leading-[1.85] text-[#3d4037] sm:text-[13px]">Ayie kuom Nyasaye Wuonwa, manyalo gik moko duto. Jacheuech polo gi piny, kendo kuom Yesu Kristo Wuode ma Miderma, Ruodhwa, ka min nomako ich gi teko mar Roho Maler, nyako Mariam ema nonyuole, ne oneno masira kuom Pontio Pilato, nogure, notho, noike, nolor kuom joma otho, chieng’ mar adek, nochier, noa kuom joma otho, noidho epolo, mober ebar korachwieh mar Nyasaye Wuonwa manyalo gik moko duto, chieng’ noa kuno nobi mondo ong’ad bura kuom joma ngima gi joma otho, Ayie kuom Roho Maler, kanisa maler mar piny ngima, lalruok mar jomaler, werruok mar rieho, chier mar ringruok, kendo ngima mar higni gi higni. Amen.</p>
+              <div className="relative border-y border-[#d8cdb5] py-3 text-center">
+                <h2 className="font-serif text-lg font-bold text-[#203d32]">Lamo mar Ruoth</h2>
+                <p className="mt-1 font-serif text-xs italic text-[#8a7550]">Lord’s Prayer</p>
               </div>
-              <p className="font-serif text-[13px] leading-[1.8]">Wuonwa manie polo, Nyingi mondo obed maler. Piny Ruoth mari obi, Gima idwaro mondo otimre epiny, kaka timore epolo. Imiwa tinende chiembwa mar tinende, iwenwa eriehowa, kaka wawe yo ni joma timonwa marach, kik iterwa kar tem to konywa erieho, nikech piny Ruoth, gi teko, gi duong’, ni kuomi higni gi higni. Amen.</p>
-              <div className="border-t border-stone-200 pt-4 text-center">
-                <h2 className="font-serif text-lg font-bold">Ng’wono</h2>
-                <p className="mt-1 font-serif text-xs italic text-stone-500">The Grace</p>
+              <p className="relative font-serif text-[12px] leading-[1.85] text-[#3d4037] sm:text-[13px]">Wuonwa manie polo, Nyingi mondo obed maler. Piny Ruoth mari obi, Gima idwaro mondo otimre epiny, kaka timore epolo. Imiwa tinende chiembwa mar tinende, iwenwa eriehowa, kaka wawe yo ni joma timonwa marach, kik iterwa kar tem to konywa erieho, nikech piny Ruoth, gi teko, gi duong’, ni kuomi higni gi higni. Amen.</p>
+              <div className="relative border-y border-[#d8cdb5] py-3 text-center">
+                <h2 className="font-serif text-lg font-bold text-[#203d32]">Ng’wono</h2>
+                <p className="mt-1 font-serif text-xs italic text-[#8a7550]">The Grace</p>
               </div>
-              <p className="font-serif text-[13px] leading-[1.8]">Ng’wono mar Ruodhwa Yesu Kristo, gi hera mar Nyasaye Wuoro, gi lalruok mar Roho Maler, obed kodwa duto nyaka chieng’. Amen.</p>
+              <p className="relative font-serif text-[12px] leading-[1.85] text-[#3d4037] sm:text-[13px]">Ng’wono mar Ruodhwa Yesu Kristo, gi hera mar Nyasaye Wuoro, gi lalruok mar Roho Maler, obed kodwa duto nyaka chieng’. Amen.</p>
             </section>
           )}
 
-          <div className="mt-5 flex w-full max-w-[34rem] items-center justify-between gap-3">
+          <div className="mt-6 flex w-full max-w-[34rem] items-center justify-between gap-3">
+
             <button type="button" className={pageNav} disabled={openingPage === 0} onClick={() => setOpeningPage((p) => p === null ? 0 : Math.max(0, p - 1))}>Previous</button>
-            <span className="text-xs tabular-nums text-stone-600">{openingPage + 1} / 4</span>
+            <span className="text-xs font-medium tabular-nums tracking-[0.18em] text-[#d8c49d]">{String(openingPage + 1).padStart(2, "0")} / 04</span>
             {openingPage < 3 ? (
               <button type="button" className={pageNav} onClick={() => setOpeningPage((p) => p === null ? 0 : Math.min(3, p + 1))}>Next</button>
             ) : (
-              <button type="button" className={pageNav + " border-emerald-800 bg-emerald-800 text-white hover:bg-emerald-900"} onClick={finishOpeningPages}>Begin hymns</button>
+              <button type="button" className={pageNav + " border-[#b89b68] bg-[#b89b68] text-[#172b24] hover:bg-[#d0b783]"} onClick={finishOpeningPages}>Begin hymns</button>
             )}
           </div>
-          <p className="mt-4 text-center text-[10px] text-stone-500">Tap a section in the contents page to open its hymns directly.</p>
+          <p className="mt-4 text-center text-[10px] tracking-wide text-[#c2b393]">Tap a section in the contents page to open its hymns directly.</p>
         </div>
       </main>
     );
