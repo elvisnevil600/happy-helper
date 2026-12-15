@@ -82,7 +82,7 @@ const Index = () => {
                   <span className="text-[9px] uppercase tracking-[0.2em] text-[#d6bd8d]/75">Hymnal</span>
                 </div>
                 <div className="relative flex flex-1 flex-col items-center justify-center text-center">
-                  <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-full border border-[#d6bd8d]/50 bg-[#d6bd8d]/5">
+                  <div className="book-cover-emblem mb-8 flex h-24 w-24 items-center justify-center rounded-full border border-[#d6bd8d]/50 bg-[#d6bd8d]/5">
                     <svg viewBox="0 0 100 100" className="h-14 w-14" fill="none" aria-hidden="true">
                       <path d="M50 13v74M27 37h46" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
                       <path d="M18 87h64" stroke="currentColor" strokeWidth="1.5" opacity=".6" />
@@ -189,8 +189,8 @@ const Index = () => {
       <CelestialBackground />
       <AppHeader />
       <main className="container pb-28 pt-6 md:pt-10">
-        <section className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border/70 bg-[linear-gradient(120deg,hsl(222_47%_13%)_0%,hsl(222_47%_18%)_58%,hsl(350_55%_23%)_100%)] px-6 py-10 shadow-elevated sm:px-10 sm:py-14 lg:px-14 lg:py-16">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/10" />
+        <section className="home-hero relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border/70 bg-[linear-gradient(120deg,#173c32_0%,#234536_58%,#496344_100%)] px-6 py-10 shadow-elevated sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+          <div aria-hidden="true" className="hero-orbit pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/10" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-52 w-52 rounded-full border border-white/10" />
           <div className="relative max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">
@@ -246,7 +246,7 @@ const Index = () => {
           {loading && <div aria-live="polite" className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"><span className="sr-only">Loading hymns…</span>{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-[104px] animate-pulse rounded-2xl border border-border/50 bg-card/60" />)}</div>}
           {error && <p className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center text-destructive">{error}</p>}
           {!loading && !error && <>
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">{filtered.map((h) => <HymnCard key={h.number} hymn={h} />)}</div>
+            <div className="hymn-grid grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">{filtered.map((h) => <HymnCard key={h.number} hymn={h} />)}</div>
             {filtered.length === 0 && <div className="mx-auto max-w-md rounded-3xl border border-dashed border-border bg-card/60 px-6 py-14 text-center"><Search className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden /><h2 className="mt-4 font-display text-lg text-foreground">No hymns found</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Try a different word, or search by hymn number.</p><button type="button" onClick={() => setQuery("")} className="mt-5 text-sm font-semibold text-brand hover:underline">Clear search</button></div>}
           </>}
         </section>
