@@ -46,6 +46,12 @@ const WorshipService = () => {
     }
   }, []);
 
+  const adjustPresentationFontSize = useCallback((change: number) => {
+    const next = Math.min(FONT_MAX, Math.max(FONT_MIN, presentationFontSize + change));
+    setPresentationFontSize(next);
+    setFontSize(next);
+  }, [presentationFontSize]);
+
   useEffect(() => {
     if (!presenting) return;
 
@@ -67,23 +73,15 @@ const WorshipService = () => {
         event.preventDefault();
         void toggleFullscreen();
       } else if (event.key === "+" || event.key === "=") {
-        setPresentationFontSize((current) => {
-          const next = Math.min(FONT_MAX, current + 1);
-          setFontSize(next);
-          return next;
-        });
+        adjustPresentationFontSize(1);
       } else if (event.key === "-") {
-        setPresentationFontSize((current) => {
-          const next = Math.max(FONT_MIN, current - 1);
-          setFontSize(next);
-          return next;
-        });
+        adjustPresentationFontSize(-1);
       }
     };
 
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [presenting, ordered.length, toggleFullscreen]);
+  }, [presenting, ordered.length, toggleFullscreen, adjustPresentationFontSize]);
 
   useEffect(() => {
     const onFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -123,9 +121,9 @@ const WorshipService = () => {
               <p className="truncate text-sm text-[#e7e8dc]/80">{service.title} · Hymn {index + 1} of {ordered.length}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1">
-              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresentationFontSize((current) => { const next = Math.max(FONT_MIN, current - 1); setFontSize(next); return next; })} aria-label="Decrease lyric text size" disabled={presentationFontSize <= FONT_MIN}><Minus className="h-4 w-4" /></Button>
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => adjustPresentationFontSize(-1)} aria-label="Decrease lyric text size" disabled={presentationFontSize <= FONT_MIN}><Minus className="h-4 w-4" /></Button>
               <span className="min-w-8 text-center text-xs tabular-nums text-[#e7e8dc]/80" aria-live="polite">{presentationFontSize}</span>
-              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => setPresentationFontSize((current) => { const next = Math.min(FONT_MAX, current + 1); setFontSize(next); return next; })} aria-label="Increase lyric text size" disabled={presentationFontSize >= FONT_MAX}><Plus className="h-4 w-4" /></Button>
+              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => adjustPresentationFontSize(1)} aria-label="Increase lyric text size" disabled={presentationFontSize >= FONT_MAX}><Plus className="h-4 w-4" /></Button>
               <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => void toggleFullscreen()} aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}>{isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</Button>
               <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full text-[#f8f3e6] hover:bg-white/10" onClick={() => void closePresentation()} aria-label="Exit worship mode"><X className="h-5 w-5" /></Button>
             </div>
