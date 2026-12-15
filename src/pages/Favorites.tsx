@@ -31,7 +31,7 @@ const Favorites = () => {
           </div>
         </header>
 
-        <section className="mx-auto mt-8 max-w-6xl md:mt-10">
+        <section aria-label="Saved hymns" className="mx-auto mt-8 max-w-6xl md:mt-10">
           {loading ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               <span className="sr-only">Loading favourites…</span>
@@ -50,13 +50,13 @@ const Favorites = () => {
             </div>
           ) : (
             <>
-              <div className="mb-4 flex items-center justify-between rounded-2xl border border-[#c9b77e]/35 bg-card/70 px-4 py-3">
-                <p className="text-sm font-medium text-foreground">Saved collection</p>
+              <div className="mb-5 flex items-center justify-between rounded-2xl border border-[#c9b77e]/45 bg-[#f8f3e6]/90 px-4 py-3 shadow-sm">
+                <div><p className="text-sm font-semibold text-[#263b30]">Saved collection</p><p className="mt-0.5 text-xs text-[#737765]">Your bookmarked hymns, in one place.</p></div>
                 <span className="rounded-full border border-[#bda76c]/50 bg-[#234536] px-3 py-1 text-xs font-semibold text-[#f3e6bd]">
                   {list.length} hymn{list.length === 1 ? "" : "s"}
                 </span>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {list.map((h) => <HymnCard key={h.number} hymn={h} />)}
               </div>
             </>
