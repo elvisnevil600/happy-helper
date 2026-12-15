@@ -51,7 +51,7 @@ const HymnCard = ({ hymn }: Props) => {
           fav ? "text-primary" : "text-muted-foreground hover:text-primary",
         )}
       >
-        <Heart className={cn("h-[1.15rem] w-[1.15rem]", fav && "fill-current")} />
+        <Heart className={cn("favorite-heart h-[1.15rem] w-[1.15rem]", fav && "fill-current")} />
       </button>
     </article>
   );
