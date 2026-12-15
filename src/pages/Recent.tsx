@@ -29,7 +29,7 @@ const Recent = () => {
           <div className="mx-auto mt-6 flex items-center justify-center gap-3 text-xs text-[#e3cf93]"><span className="h-px w-9 bg-[#c9b77e]" /> ✦ <span className="h-px w-9 bg-[#c9b77e]" /></div>
         </header>
 
-        <section className="mx-auto mt-8 max-w-6xl md:mt-10">
+        <section aria-label="Recently viewed hymns" className="mx-auto mt-8 max-w-6xl md:mt-10">
           {loading ? (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               <span className="sr-only">Loading history…</span>
@@ -46,13 +46,13 @@ const Recent = () => {
             </div>
           ) : (
             <>
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#c9b77e]/35 bg-card/70 px-4 py-3">
-                <p className="text-sm font-medium text-foreground">{list.length} recently opened hymn{list.length === 1 ? "" : "s"}</p>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#c9b77e]/45 bg-[#f8f3e6]/90 px-4 py-3 shadow-sm">
+                <div><p className="text-sm font-semibold text-[#263b30]">Your reading history</p><p className="mt-0.5 text-xs text-[#737765]">{list.length} recently opened hymn{list.length === 1 ? "" : "s"} on this device.</p></div>
                 <Button variant="ghost" onClick={clear} className="h-10 rounded-full px-4 text-sm text-muted-foreground hover:text-destructive">
                   <Trash2 className="mr-2 h-4 w-4" /> Clear history
                 </Button>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {list.map((h) => <HymnCard key={h.number} hymn={h} />)}
               </div>
             </>
