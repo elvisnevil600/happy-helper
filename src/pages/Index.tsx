@@ -72,7 +72,7 @@ const Index = () => {
           </div>
 
           {openingPage === 0 && (
-            <section className="w-full max-w-[27rem]">
+            <section className="opening-page-enter w-full max-w-[27rem]">
               <div role="img" aria-label="Dholuo Hymns — Kitap Wend Nyasaye, Molos Manyien" className="relative flex aspect-[2/3] w-full flex-col overflow-hidden border border-[#c6a66d]/70 bg-[linear-gradient(145deg,#173c32_0%,#0c2925_58%,#10201e_100%)] px-7 py-8 text-[#ead9b5] shadow-[0_28px_80px_rgba(0,0,0,.5)] sm:px-10 sm:py-10">
                 <div aria-hidden="true" className="absolute inset-3 border border-[#c6a66d]/35" />
                 <div aria-hidden="true" className="absolute -right-20 top-20 h-64 w-64 rounded-full border border-[#d6bd8d]/15" />
@@ -102,7 +102,7 @@ const Index = () => {
           )}
 
           {openingPage === 1 && (
-            <section className={paper + " items-center justify-between text-center border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
+            <section className={paper + " opening-page-enter items-center justify-between text-center border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
               <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-[#c6b58f]/60" />
               <div className="relative mt-8 flex flex-1 flex-col items-center justify-center">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#8a7550]">A collection of sacred songs</p>
@@ -122,7 +122,7 @@ const Index = () => {
           )}
 
           {openingPage === 2 && (
-            <section className={paper + " border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
+            <section className={paper + " opening-page-enter border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
               <header className="relative mb-5 border-b border-[#d8cdb5] pb-5 text-center">
                 <p className="font-sans text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8a7550]">Kitap Wend Nyasaye · Molos Manyien</p>
                 <h1 className="mt-3 font-serif text-2xl font-bold text-[#203d32]">Weche Mantie e Buk</h1>
@@ -147,7 +147,7 @@ const Index = () => {
           )}
 
           {openingPage === 3 && (
-            <section className={paper + " gap-5 border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
+            <section className={paper + " opening-page-enter gap-5 border-[#c6b58f] bg-[#fbf8ef] shadow-[0_24px_70px_rgba(0,0,0,.35)]"}>
               <header className="relative border-b border-[#d8cdb5] pb-4 text-center">
                 <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8a7550]">AIC · Devotional readings</p>
                 <h1 className="mt-3 font-serif text-2xl font-bold text-[#203d32]">Ayie mar Joote</h1>
@@ -192,7 +192,7 @@ const Index = () => {
         <section className="home-hero relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border/70 bg-[linear-gradient(120deg,#173c32_0%,#234536_58%,#496344_100%)] px-6 py-10 shadow-elevated sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           <div aria-hidden="true" className="hero-orbit pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/10" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-52 w-52 rounded-full border border-white/10" />
-          <div className="relative max-w-3xl">
+          <div className="hero-copy-enter relative max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">
               <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
               African Inland Church · Digital Hymnal
@@ -216,9 +216,9 @@ const Index = () => {
             </div>
           </div>
           <div className="relative mt-10 grid max-w-2xl grid-cols-3 gap-3 border-t border-white/15 pt-6 sm:mt-12 sm:gap-8">
-            <div><p className="font-display text-2xl font-semibold text-white sm:text-3xl">{hymns.length || 267}</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Hymns</p></div>
-            <div><p className="font-display text-2xl font-semibold text-white sm:text-3xl">15</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Sections</p></div>
-            <div><p className="font-display text-2xl font-semibold text-white sm:text-3xl">Dholuo</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Language</p></div>
+            <div className="hero-stat"><p className="font-display text-2xl font-semibold text-white sm:text-3xl">{hymns.length || 267}</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Hymns</p></div>
+            <div className="hero-stat"><p className="font-display text-2xl font-semibold text-white sm:text-3xl">15</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Sections</p></div>
+            <div className="hero-stat"><p className="font-display text-2xl font-semibold text-white sm:text-3xl">Dholuo</p><p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Language</p></div>
           </div>
         </section>
 
