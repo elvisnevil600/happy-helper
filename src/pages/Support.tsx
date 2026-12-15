@@ -2,15 +2,16 @@ import { useState } from "react";
 import { HeartHandshake, ShieldCheck, Smartphone } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
+import { supportSettings } from "@/config/support";
 import { Input } from "@/components/ui/input";
 
-const amounts = [50, 100, 200, 500];
+const amounts = supportSettings.presetAmounts;
 
 const Support = () => {
   const [amount, setAmount] = useState("100");
 
   const parsedAmount = Number(amount);
-  const validAmount = Number.isInteger(parsedAmount) && parsedAmount >= 10 && parsedAmount <= 150000;
+  const validAmount = Number.isInteger(parsedAmount) && parsedAmount >= supportSettings.minimumAmount && parsedAmount <= supportSettings.maximumAmount;
 
   return (
     <>
@@ -52,8 +53,8 @@ const Support = () => {
               id="support-amount"
               type="number"
               inputMode="numeric"
-              min="10"
-              max="150000"
+              min={supportSettings.minimumAmount}
+              max={supportSettings.maximumAmount}
               step="1"
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
@@ -77,7 +78,7 @@ const Support = () => {
           </div>
 
           <Button className="mt-6 h-12 w-full" disabled={!validAmount}>
-            Contributions coming soon
+            {supportSettings.enabled ? "Continue to M-Pesa" : "Contributions coming soon"}
           </Button>
 
           <div className="mt-6 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-muted-foreground">
