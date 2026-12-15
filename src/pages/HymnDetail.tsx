@@ -107,7 +107,7 @@ const HymnDetail = () => {
             </Button>
           </div>
 
-          <article className="relative overflow-hidden rounded-[2rem] border border-[#d8c99e] bg-[#f8f3e6] text-[#26352b] shadow-[0_28px_80px_-30px_rgba(0,0,0,0.65)]">
+          <article className="relative overflow-hidden rounded-[2rem] border border-[#d8c99e] bg-[#f1e8d4] text-[#1b2a20] shadow-[0_28px_80px_-30px_rgba(0,0,0,0.65)]">
             <div className="pointer-events-none absolute inset-3 rounded-[1.45rem] border border-[#c9b77e]/70" aria-hidden />
             <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#c9b77e]/30" aria-hidden />
 
@@ -172,7 +172,7 @@ const HymnDetail = () => {
               </div>
 
               <div
-                className="mx-auto mt-9 max-w-2xl space-y-8 text-[#29372d] sm:mt-12 sm:space-y-10"
+                className="mx-auto mt-9 max-w-2xl space-y-8 text-[#17251c] sm:mt-12 sm:space-y-10"
                 style={{ fontSize: fontSize + "px", lineHeight: 1.9 }}
               >
                 {stanzas.map((stanza, i) => {
@@ -188,7 +188,7 @@ const HymnDetail = () => {
                       key={i}
                       className={cn(
                         "relative rounded-xl px-5 py-1 sm:px-7",
-                        isChorus && "border-l-[3px] border-[#a78c4c] bg-[#eee6d2] py-4 shadow-sm",
+                        isChorus && "border-l-[3px] border-[#a78c4c] bg-[#e8ddc4] py-4 shadow-sm",
                       )}
                     >
                       {stanzaNum && (
@@ -196,7 +196,7 @@ const HymnDetail = () => {
                           {stanzaNum}.
                         </span>
                       )}
-                      <p className="whitespace-pre-line font-body tracking-[0.01em]">
+                      <p className="whitespace-pre-line font-body font-medium tracking-[0.015em] text-[#17251c]">
                         {rest.join("\n")}
                       </p>
                     </section>
