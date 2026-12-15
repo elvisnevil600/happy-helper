@@ -9,6 +9,7 @@ import Favorites from "./pages/Favorites.tsx";
 import Recent from "./pages/Recent.tsx";
 import Worship from "./pages/Worship.tsx";
 import WorshipService from "./pages/WorshipService.tsx";
+import Support from "./pages/Support.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/recent" element={<Recent />} />
           <Route path="/worship" element={<Worship />} />
           <Route path="/worship/:id" element={<WorshipService />} />
+          <Route path="/support" element={<Support />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
