@@ -200,7 +200,7 @@ const ChurchCollections = () => {
                     <div className="mt-5 flex items-center gap-2"><BookOpen className="h-4 w-4 text-brand" /><h3 className="text-sm font-semibold text-foreground">Hymns in this collection ({items.length})</h3></div>
                     {items.length === 0 ? <p className="mt-3 rounded-xl border border-dashed border-border p-5 text-center text-sm text-muted-foreground">No hymns added yet. Find hymns below.</p> : (
                       <ol className="mt-3 space-y-2">
-                        {items.map((item, index) => {
+                        {items.map((item) => {
                           const hymn = hymns.find((entry) => entry.number === item.hymn_number);
                           return <li key={item.id} className="flex items-center gap-3 rounded-xl border border-border bg-background/70 p-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#234536] text-sm font-semibold text-[#f3e6bd]">{item.hymn_number}</span><span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{hymn?.title ?? "Hymn"}</span><Button type="button" size="icon" variant="ghost" onClick={() => void removeHymn(item)} aria-label={`Remove hymn ${item.hymn_number}`}><X className="h-4 w-4" /></Button></li>;
                         })}
