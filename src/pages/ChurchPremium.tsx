@@ -187,38 +187,81 @@ const ChurchPremium = () => {
           </div>
         </section>
 
-        <section className="mt-10 overflow-hidden rounded-2xl border border-border bg-card/90 shadow-sm">
-          <div className="border-b border-border p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Membership</p>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-foreground">Choose your payment method</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Select a preferred way to pay for your church subscription.</p>
-          </div>
-          <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-2">
-            <div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <button type="button" aria-pressed={method === "mpesa"} onClick={() => { setMethod("mpesa"); setNotice(false); }} className={method === "mpesa" ? "rounded-xl border-2 border-[#2d7651] bg-[#2d7651]/5 p-4 text-left" : "rounded-xl border border-border p-4 text-left hover:border-[#c9b77e]"}>
-                  <Smartphone className="mb-3 h-6 w-6 text-[#167344]" /><span className="block text-sm font-semibold text-foreground">M-Pesa</span><span className="text-xs text-muted-foreground">Mobile money</span>
-                </button>
-                <button type="button" aria-pressed={method === "card"} onClick={() => { setMethod("card"); setNotice(false); }} className={method === "card" ? "rounded-xl border-2 border-[#2d7651] bg-[#2d7651]/5 p-4 text-left" : "rounded-xl border border-border p-4 text-left hover:border-[#c9b77e]"}>
-                  <CreditCard className="mb-3 h-6 w-6 text-brand" /><span className="block text-sm font-semibold text-foreground">Bank card</span><span className="text-xs text-muted-foreground">Visa / Mastercard</span>
-                </button>
+        <section className="mt-12 overflow-hidden rounded-[1.75rem] border border-[#d8cfba] bg-[#fbfaf6] shadow-[0_24px_70px_-35px_rgba(20,47,37,0.35)]">
+          <div className="grid lg:grid-cols-[1.35fr_0.85fr]">
+            <div className="p-6 sm:p-9 lg:p-10">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6d806f]">Secure checkout</p>
+                  <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#183629] sm:text-3xl">Complete your subscription</h2>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-[#6b756c]">Choose how your church would prefer to pay. Your selection is saved only for this page preview.</p>
+                </div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#d9e6dc] bg-[#eef5ef] px-3 py-2 text-xs font-semibold text-[#285b3e]">
+                  <ShieldCheck className="h-4 w-4" /> Secure payment options
+                </span>
               </div>
-              <div className="mt-4 rounded-xl bg-muted/50 p-4">
-                <p className="text-sm font-semibold text-foreground">{method === "mpesa" ? "M-Pesa checkout" : "Card checkout"}</p>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{method === "mpesa" ? "A secure STK push will be sent to your phone once M-Pesa payments are activated." : "A secure card payment page will be provided once card payments are activated."}</p>
+
+              <div className="mt-8">
+                <p className="text-sm font-semibold text-[#243c2d]">1. Select payment method</p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <button type="button" aria-pressed={method === "mpesa"} onClick={() => { setMethod("mpesa"); setNotice(false); }} className={method === "mpesa" ? "group rounded-2xl border-2 border-[#27734b] bg-[#f0f7f1] p-4 text-left shadow-[0_8px_24px_-18px_rgba(39,115,75,0.65)] transition" : "group rounded-2xl border border-[#e3e0d7] bg-white p-4 text-left transition hover:border-[#b8c9ba] hover:bg-[#fbfcfa]"}>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e2f1e6] text-[#16804a]"><Smartphone className="h-5 w-5" /></span>
+                      <span className={method === "mpesa" ? "flex h-5 w-5 items-center justify-center rounded-full border-[5px] border-[#27734b]" : "h-5 w-5 rounded-full border border-[#c8c9c1]"} />
+                    </div>
+                    <p className="mt-4 text-base font-semibold text-[#1d3528]">M-Pesa</p>
+                    <p className="mt-1 text-xs text-[#778078]">Pay securely using mobile money</p>
+                    <div className="mt-4 flex items-center gap-1.5 text-[11px] font-semibold text-[#28734b]"><span className="rounded bg-[#e4f2e8] px-2 py-1">STK Push</span><span className="rounded bg-[#e4f2e8] px-2 py-1">Kenya</span></div>
+                  </button>
+                  <button type="button" aria-pressed={method === "card"} onClick={() => { setMethod("card"); setNotice(false); }} className={method === "card" ? "group rounded-2xl border-2 border-[#27734b] bg-[#f0f7f1] p-4 text-left shadow-[0_8px_24px_-18px_rgba(39,115,75,0.65)] transition" : "group rounded-2xl border border-[#e3e0d7] bg-white p-4 text-left transition hover:border-[#b8c9ba] hover:bg-[#fbfcfa]"}>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf0f7] text-[#344c7a]"><CreditCard className="h-5 w-5" /></span>
+                      <span className={method === "card" ? "flex h-5 w-5 items-center justify-center rounded-full border-[5px] border-[#27734b]" : "h-5 w-5 rounded-full border border-[#c8c9c1]"} />
+                    </div>
+                    <p className="mt-4 text-base font-semibold text-[#1d3528]">Debit or credit card</p>
+                    <p className="mt-1 text-xs text-[#778078]">Pay using your bank card</p>
+                    <div className="mt-4 flex items-center gap-1.5 text-[11px] font-bold text-[#53617d]"><span className="rounded bg-[#edf0f7] px-2 py-1">VISA</span><span className="rounded bg-[#edf0f7] px-2 py-1">Mastercard</span></div>
+                  </button>
+                </div>
               </div>
-              <button type="button" onClick={() => setNotice(true)} className="mt-5 min-h-11 rounded-full bg-[#234536] px-6 text-sm font-semibold text-white hover:bg-[#2d5742]">Continue to checkout <ArrowRight className="ml-2 inline h-4 w-4" /></button>
-              {notice && <p role="status" className="mt-3 rounded-lg border border-[#c9b77e]/40 bg-[#c9b77e]/10 p-3 text-sm text-foreground">Checkout is not connected yet. No payment has been requested or processed.</p>}
+
+              <div className="mt-7 rounded-2xl border border-[#e7e3d9] bg-white p-5">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f0f2ec] text-[#42634b]">{method === "mpesa" ? <Smartphone className="h-4 w-4" /> : <CreditCard className="h-4 w-4" />}</span>
+                  <div>
+                    <p className="text-sm font-semibold text-[#243c2d]">{method === "mpesa" ? "M-Pesa payment" : "Card payment"}</p>
+                    <p className="text-xs text-[#788078]">{method === "mpesa" ? "A payment request will be sent to your phone after activation." : "You will be redirected to a secure card processor after activation."}</p>
+                  </div>
+                </div>
+                <button type="button" onClick={() => setNotice(true)} className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#183f2d] px-5 text-sm font-semibold text-white shadow-lg shadow-[#183f2d]/15 transition hover:-translate-y-0.5 hover:bg-[#24553c]">
+                  Continue securely <ArrowRight className="h-4 w-4" />
+                </button>
+                {notice && <p role="status" className="mt-3 rounded-xl border border-[#e8d9ad] bg-[#fff9e9] p-3 text-sm leading-5 text-[#6e5722]">Checkout preview: payment processing is not connected. No payment has been requested or processed.</p>}
+                <p className="mt-3 text-center text-[11px] text-[#92988f]">Your payment details are not requested or stored on this page.</p>
+              </div>
             </div>
-            <aside className="rounded-2xl border border-[#c9b77e]/35 bg-[#f5f0e4] p-5 text-[#1d3528]">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#56705f]">Subscription summary</p>
-              <h3 className="mt-3 font-display text-xl font-semibold">Church Edition Premium</h3>
-              <p className="mt-2 text-sm text-[#56705f]">Institutional access for your church team.</p>
-              <div className="my-5 border-t border-[#d9cfb7]" />
-              <div className="flex justify-between text-sm"><span className="text-[#56705f]">Billing cycle</span><strong>To be confirmed</strong></div>
-              <div className="mt-3 flex justify-between text-sm"><span className="text-[#56705f]">Price</span><strong>To be announced</strong></div>
-              <div className="my-5 border-t border-[#d9cfb7]" />
-              <p className="flex gap-2 text-xs leading-5 text-[#56705f]"><ShieldCheck className="h-4 w-4 shrink-0" />Secure payment processing will be enabled after approval and provider integration.</p>
+
+            <aside className="relative overflow-hidden bg-[#17382a] p-6 text-[#f8f4e9] sm:p-9 lg:p-10">
+              <div className="pointer-events-none absolute -right-24 -top-20 h-64 w-64 rounded-full border border-[#e8d59e]/15" />
+              <div className="relative">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#d8c58e]">Your order</p>
+                <div className="mt-5 flex items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-[#e8d59e]"><Crown className="h-6 w-6" /></span>
+                  <div><h3 className="font-display text-xl font-semibold">Church Edition</h3><p className="text-sm text-[#d7e0d8]/70">Premium workspace</p></div>
+                </div>
+                <div className="my-7 border-t border-white/15" />
+                <div className="space-y-4 text-sm">
+                  <div className="flex justify-between gap-4"><span className="text-[#d7e0d8]/70">Plan</span><span className="font-medium">Church Premium</span></div>
+                  <div className="flex justify-between gap-4"><span className="text-[#d7e0d8]/70">Billing</span><span className="font-medium">To be confirmed</span></div>
+                  <div className="flex justify-between gap-4"><span className="text-[#d7e0d8]/70">Payment method</span><span className="font-medium">{method === "mpesa" ? "M-Pesa" : "Bank card"}</span></div>
+                </div>
+                <div className="my-7 border-t border-white/15" />
+                <div className="flex items-end justify-between gap-4"><span className="text-sm text-[#d7e0d8]/70">Total</span><span className="font-display text-2xl font-semibold">Price TBC</span></div>
+                <div className="mt-7 rounded-xl border border-[#e8d59e]/20 bg-white/[0.06] p-4">
+                  <div className="flex items-start gap-2 text-[#e8d59e]"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /><p className="text-xs font-semibold">Protected church access</p></div>
+                  <p className="mt-2 text-xs leading-5 text-[#d7e0d8]/70">The public hymnal remains free. Any paid subscription will only be activated after the required church approval.</p>
+                </div>
+              </div>
             </aside>
           </div>
         </section>
