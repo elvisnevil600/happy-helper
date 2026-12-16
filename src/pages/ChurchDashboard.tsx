@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BookOpen, Building2, LogOut, ShieldCheck, Users } from "lucide-react";
+import { BookOpen, Building2, LogOut, ShieldCheck, Users, Crown } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import CelestialBackground from "@/components/CelestialBackground";
 import { supabase } from "@/integrations/supabase/client";
@@ -89,20 +89,24 @@ const ChurchDashboard = () => {
                 <h2 className="mt-3 font-display text-3xl font-semibold">{church?.name ?? "Church workspace"}</h2>
                 <p className="mt-2 text-sm text-[#e3e8df]/80">Your access role: <span className="font-semibold capitalize text-[#e8d59e]">{membership.role}</span></p>
               </section>
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {[
-                  { title: "Hymn collections", description: "Organise hymns for your church services.", Icon: BookOpen, href: "/church/collections" },
-                  { title: "Church members", description: "Manage access and administrator roles.", Icon: Users, href: "" },
-                  { title: "Access and security", description: "Church data is separated by secure permissions.", Icon: ShieldCheck, href: "" },
-                ].map(({ title, description, Icon }) => (
+                  { title: "Hymn collections", description: "Organise hymns for your church services.", Icon: BookOpen, href: "/church/collections", linkLabel: "Open collections" },
+                  { title: "Church members", description: "Member invitations and role management are part of the upcoming package.", Icon: Users, href: "/church/premium", linkLabel: "View package" },
+                  { title: "Access and security", description: "Church data is separated by secure permissions.", Icon: ShieldCheck, href: "/church/premium", linkLabel: "View package" },
+                ].map(({ title, description, Icon, href, linkLabel }) => (
                   <article key={title} className="rounded-2xl border border-border bg-card/75 p-5">
                     <Icon className="h-6 w-6 text-brand" />
                     <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-                    {href ? <Link to={href} className="mt-4 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-brand hover:underline">Open collections →</Link> : <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Coming next</span>}
+                    <Link to={href} className="mt-4 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-brand hover:underline">{linkLabel} →</Link>
                   </article>
                 ))}
               </div>
+              <Link to="/church/premium" className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#c9b77e]/45 bg-[#183629] p-5 text-[#f8f3e6] transition hover:bg-[#214735] sm:flex-row sm:items-center sm:justify-between">
+                <span className="flex items-center gap-3"><Crown className="h-6 w-6 text-[#e8d59e]" /><span><span className="block font-display text-xl font-semibold">Church Edition Premium</span><span className="mt-1 block text-sm text-[#e3e8df]/80">See the full package, features and rollout status.</span></span></span>
+                <span className="text-sm font-semibold text-[#e8d59e]">Explore package →</span>
+              </Link>
             </>
           ) : null}
           <Link to="/" className="mt-8 inline-flex text-sm font-medium text-brand hover:underline">← Return to the free hymnal</Link>
