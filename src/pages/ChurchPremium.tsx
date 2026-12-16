@@ -4,8 +4,6 @@ import {
   ArrowRight,
   BarChart3,
   BookOpen,
-  Building2,
-  Check,
   CheckCircle2,
   Clock3,
   Crown,
@@ -168,7 +166,7 @@ const ChurchPremium = () => (
             </span>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {upcomingFeatures.map(({ title, description, status, Icon }, index) => (
+            {upcomingFeatures.map(({ title, description, status, Icon }) => (
               <article key={title} className="rounded-2xl border border-border bg-card/75 p-5 transition duration-200 hover:border-[#c9b77e]/50 hover:bg-card sm:p-6">
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-brand">
