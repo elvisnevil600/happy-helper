@@ -14,6 +14,7 @@ import NotFound from "./pages/NotFound.tsx";
 import ChurchAuth from "./pages/ChurchAuth.tsx";
 import ChurchDashboard from "./pages/ChurchDashboard.tsx";
 import ChurchCollections from "./pages/ChurchCollections.tsx";
+import ChurchPremium from "./pages/ChurchPremium.tsx";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/church/login" element={<ChurchAuth />} />
           <Route path="/church" element={<ChurchDashboard />} />
           <Route path="/church/collections" element={<ChurchCollections />} />
+          <Route path="/church/premium" element={<ChurchPremium />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
