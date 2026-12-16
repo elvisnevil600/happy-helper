@@ -251,7 +251,6 @@ const ChurchPremium = () => {
   </>
 );
 
-  );
 };
 
 export default ChurchPremium;
