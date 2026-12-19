@@ -130,6 +130,32 @@ const ChurchPremium = () => {
           </div>
         </section>
 
+        <section className="mt-10 overflow-hidden rounded-[1.75rem] border border-[#c9b77e]/40 bg-card/95 shadow-sm">
+          <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#c9b77e]/50 bg-[#f5f0df] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#6b5725]">
+                <Crown className="h-3.5 w-3.5" /> Individual plan
+              </div>
+              <h2 className="mt-4 font-display text-2xl font-semibold text-foreground sm:text-3xl">Ad-Free Reader Premium</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                Enjoy the Wende Nyasaye hymnal without advertisements. The complete core hymn library will remain free for everyone; Premium is an optional upgrade for readers who prefer an uninterrupted experience.
+              </p>
+              <ul className="mt-5 grid gap-2 text-sm text-foreground sm:grid-cols-2">
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Ad-free hymnal browsing</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Uninterrupted hymn reading</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Full free-library access</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Optional upgrade; not required</li>
+              </ul>
+            </div>
+            <div className="min-w-[210px] rounded-2xl border border-[#d8cfba] bg-[#fbfaf6] p-5 text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6d806f]">Reader Premium</p>
+              <p className="mt-3 font-display text-2xl font-semibold text-[#183629]">Price TBC</p>
+              <span className="mt-3 inline-flex rounded-full bg-[#eee8d7] px-3 py-1.5 text-xs font-semibold text-[#705b2c]">Coming soon</span>
+              <p className="mt-3 text-xs leading-5 text-[#788078]">Subscriptions will open after ad delivery and account entitlements are configured.</p>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-10">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Included today</p>
