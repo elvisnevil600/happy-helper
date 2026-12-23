@@ -255,6 +255,10 @@ const Index = () => {
           <p className="font-display text-base font-semibold text-foreground">Luo Hymnal</p>
           <p className="mt-1 text-xs text-muted-foreground">A digital resource for worship within the African Inland Church.</p>
           <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-muted-foreground/70">Sing · Worship · Grow</p>
+          <nav aria-label="Legal" className="mt-4 flex justify-center gap-5 text-xs text-muted-foreground">
+            <Link to="/privacy" className="underline underline-offset-4 transition hover:text-foreground">Privacy Policy</Link>
+            <Link to="/support" className="underline underline-offset-4 transition hover:text-foreground">Support</Link>
+          </nav>
         </footer>
       </main>
     </>
