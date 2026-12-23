@@ -10,6 +10,7 @@ import Recent from "./pages/Recent.tsx";
 import Worship from "./pages/Worship.tsx";
 import WorshipService from "./pages/WorshipService.tsx";
 import Support from "./pages/Support.tsx";
+import Privacy from "./pages/Privacy.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ChurchAuth from "./pages/ChurchAuth.tsx";
 import ChurchDashboard from "./pages/ChurchDashboard.tsx";
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/worship" element={<Worship />} />
           <Route path="/worship/:id" element={<WorshipService />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/church/login" element={<ChurchAuth />} />
           <Route path="/church" element={<ChurchDashboard />} />
           <Route path="/church/collections" element={<ChurchCollections />} />
