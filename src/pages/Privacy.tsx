@@ -1,8 +1,30 @@
+import { useEffect } from "react";
 import AppHeader from "@/components/AppHeader";
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 
-const Privacy = () => (
+const Privacy = () => {
+  useEffect(() => {
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const previousCanonical = canonical?.href;
+    const pageTitle = document.title;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const previousDescription = description?.content;
+
+    if (canonical) canonical.href = "https://wende-nyasaye.vercel.app/privacy";
+    document.title = "Privacy Policy | Kitap Wende Nyasaye Molos Manyien";
+    if (description) {
+      description.content = "Read the Privacy Policy for Kitap Wende Nyasaye Molos Manyien, including information about data, cookies, analytics and advertising.";
+    }
+
+    return () => {
+      if (canonical && previousCanonical) canonical.href = previousCanonical;
+      document.title = pageTitle;
+      if (description && previousDescription) description.content = previousDescription;
+    };
+  }, []);
+
+  return (
   <>
     <AppHeader />
     <main className="container max-w-4xl pb-28 pt-10 md:pt-14">
@@ -79,6 +101,7 @@ const Privacy = () => (
       </article>
     </main>
   </>
-);
+  );
+};
 
 export default Privacy;
